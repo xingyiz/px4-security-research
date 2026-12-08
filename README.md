@@ -13,18 +13,35 @@ Reproducible source pins, test instrumentation, evidence, and findings for the P
 
 PX4 source clones, worktrees, build products, local toolchains, and generated binaries are intentionally excluded. The repository stores their immutable commit IDs instead.
 
-## Prerequisites
+## Reproduction
+
+Run these steps on an isolated development machine. Commands assume a POSIX shell.
+
+### 1. Clone this repository
+
+```sh
+git clone https://github.com/xingyiz/px4-security-research.git
+cd px4-security-research
+```
+
+Use a clean directory without existing `PX4-Autopilot*` paths.
+
+### 2. Install prerequisites
 
 - Git with submodule and worktree support.
 - A C/C++ toolchain, CMake, Python, and the dependencies required by [PX4 development setup](https://docs.px4.io/main/en/dev_setup/dev_env).
 - AddressSanitizer support for the memory-safety proofs.
-- Approximately the disk and network capacity required for one recursive PX4 clone and four worktrees.
+- Disk and network capacity for one recursive PX4 clone and four worktrees.
+
+On macOS, accept the Xcode license before building:
+
+```sh
+sudo xcodebuild -license
+```
 
 The original environment is recorded in `baseline-manifest-2026-12-04.txt`. Exact toolchain matching is useful but not required for source-path confirmation.
 
-## Recreate the audited trees
-
-Run from this repository's root in a directory without existing `PX4-Autopilot*` paths:
+### 3. Recreate and verify the audited trees
 
 ```sh
 ./scripts/bootstrap.sh
@@ -42,7 +59,7 @@ Run from this repository's root in a directory without existing `PX4-Autopilot*`
 
 Set `PX4_UPSTREAM` to use a mirror and `JOBS` to control recursive submodule concurrency.
 
-## Fast standalone replay-floor proof
+### 4. Run the standalone replay-floor proof
 
 This proof exercises the pinned generated MAVLink verifier without building PX4:
 
@@ -58,7 +75,7 @@ same frame after restart with stale persisted timestamp: accepted
 frame older than persisted replay window: rejected
 ```
 
-## Instrumented PX4 proofs
+### 5. Run the instrumented MAVLink proofs
 
 Build the main test tree with sanitizers and the added test executable:
 
@@ -83,7 +100,11 @@ Run the restart replay proof in order from the same `rootfs` directory. The firs
 ../mavlink_fuzz_tests --gtest_filter=MavlinkSigningTest.CapturedSignedParameterSetReplaysAfterRestart
 ```
 
-For the release RC parser proof:
+Each command should complete with its named GoogleTest case passing. Compare detailed output with the corresponding files under `reproducers/`.
+
+### 6. Reproduce the release RC overflow
+
+From the audit repository root:
 
 ```sh
 cd PX4-Autopilot-current-release-test
@@ -91,7 +112,7 @@ PX4_ASAN=1 make px4_sitl_test
 PX4_ASAN=1 make tests TESTFILTER=rc_tests
 ```
 
-The vulnerable release proof is expected to terminate under ASan in `st24_decode()` and return nonzero. Compare with `reproducers/release-rc-asan.log`. A nonzero result is evidence only when the ASan stack matches that report; unrelated build or test failures are not reproductions.
+The vulnerable release proof is expected to terminate under ASan in `st24_decode()` and return nonzero. Compare the stack trace with `reproducers/release-rc-asan.log`. A nonzero result is evidence only when the ASan stack matches that report; unrelated build or test failures are not reproductions.
 
 ## Evidence limits
 
