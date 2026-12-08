@@ -1,0 +1,648 @@
+[  0%] Built target vtest_derivation_prebuilt
+[  0%] Built target flighttasks_generated
+[  0%] Built target events_header
+[  0%] Built target uorb_headers
+[  0%] Built target drivers_board
+[  0%] Built target spinlock_wait
+[  0%] Built target log_severity
+[  0%] Built target strerror
+[  0%] Built target utf8_for_code_point
+[  0%] Built target exponential_biased
+[  0%] Built target civil_time
+[  1%] Built target time_zone
+[  1%] Built target leak_check
+[  1%] Built target flags_commandlineflag_internal
+[  1%] Built target random_internal_platform
+[  1%] Built target log_internal_nullguard
+[  1%] Built target git_cyclonedds
+[  1%] Built target fuzztest_sha1
+[  1%] Built target git_rosidl
+[  1%] Built target crc
+[  1%] Built target geo
+[  2%] Built target lat_lon_alt
+[  4%] Built target output_functions_header
+[  4%] Built target ver_gen
+[  4%] Built target wind_estimator
+[  4%] Built target world_magnetic_model
+[  4%] Built target git_gps_devices
+[  4%] Built target mode_util
+[  5%] Built target bias_estimator
+[  5%] Built target output_predictor
+[  5%] Built target yaw_estimator
+[  5%] Built target parameters_xml
+[  5%] Built target events_json
+[  5%] Built target git_mavlink_v2
+[  6%] Built target actuators_json
+[  6%] Built target git_micro_xrce_dds_client
+[  6%] Built target topic_bridge_files
+[  6%] Built target git_zenoh-pico
+[  6%] Built target uorb_ucdr_headers
+[  6%] Built target default_topics_config
+[  6%] Built target perf
+[  6%] Built target tinybson
+[  6%] Built target zenoh_topics
+[  6%] Built target work_queue
+[  6%] Built target random_internal_randen_slow
+[  6%] Built target random_internal_randen_hwaes_impl
+[  8%] Built target raw_logging_internal
+[  8%] Built target component_general_json
+[  8%] Built target mavlink_c_generate_uavionix
+[  8%] Built target version
+[  8%] Built target libmicroxrceddsclient_project
+[  8%] Built target parameters
+[  8%] Built target base
+[  8%] Built target throw_delegate
+[  8%] Built target debugging_internal
+[  8%] Built target cordz_functions
+[  8%] Built target log_internal_conditions
+[  8%] Built target random_seed_gen_exception
+[  8%] Built target random_internal_randen_hwaes
+[  8%] Built target mavlink_c_generate
+[  9%] Built target fuzztest_hash
+[ 10%] Built target px4_work_queue
+[ 10%] Built target tracing_internal
+[ 12%] Built target malloc_internal
+[ 12%] Built target stacktrace
+[ 12%] Built target decode_rust_punycode
+[ 12%] Built target strings_internal
+[ 12%] Built target int128
+[ 12%] Built target string_view
+[ 12%] Built target graphcycles_internal
+[ 12%] Built target crc_cpu_detect
+[ 22%] Built target uorb_cdrstream_generate
+[ 22%] Built target city
+[ 22%] Built target low_level_hash
+[ 22%] Built target random_internal_randen
+[ 22%] Built target fuzztest_utf
+[ 22%] Built target demangle_rust
+[ 22%] Built target px4_platform
+[ 22%] Generating uORB compatible IDL headers
+[ 22%] Built target crc_internal
+[ 22%] Built target strings
+[ 24%] Built target px4_daemon
+[ 24%] Built target demangle_internal
+[ 24%] Built target time
+[ 25%] Built target str_format_internal
+[ 25%] Built target hash
+[ 27%] Built target flags_commandlineflag
+[ 27%] Built target log_internal_globals
+[ 27%] Built target log_internal_proto
+[ 27%] Built target log_internal_fnmatch
+[ 27%] Built target log_sink
+[ 27%] Built target random_distributions
+[ 27%] Built target random_internal_seed_material
+[ 27%] Built target fuzztest_serialization
+[ 27%] Built target px4_layer
+[ 27%] Built target symbolize
+[ 27%] Built target kernel_timeout_internal
+[ 27%] Built target flags_marshalling
+[ 27%] Built target crc32c
+[ 27%] Built target flags_private_handle_accessor
+[ 27%] Built target log_internal_structured_proto
+[ 27%] Built target log_internal_format
+[ 27%] Built target cdr
+[ 27%] Built target atmosphere
+[ 27%] Built target adsb
+[ 27%] Built target failure_injection
+[ 27%] Built target heatshrink
+[ 27%] Built target cdev
+[ 27%] Built target systemlib
+[ 27%] Built target circuit_breaker
+[ 27%] Built target mathlib
+[ 28%] Built target conversion
+[ 28%] Built target dijkstra
+[ 28%] Built target dataman_client
+[ 28%] Built target drivers_barometer
+[ 28%] Built target drivers_gyroscope
+[ 28%] Built target drivers_magnetometer
+[ 29%] Built target drivers_rangefinder
+[ 29%] Built target geofence_utils
+[ 29%] Built target performance_model
+[ 31%] Built target gnss_checks
+[ 31%] Built target hysteresis
+[ 31%] Built target mixer_module
+[ 31%] Built target motion_planning
+[ 31%] Built target PID
+[ 31%] Built target npfg
+[ 31%] Built target pure_pursuit
+[ 31%] Built target RateControl
+[ 31%] Built target rc
+[ 32%] Built target ringbuffer
+[ 32%] Built target rover_control
+[ 32%] Built target rtl_time_estimator
+[ 32%] Built target uorb_idl_header
+[ 32%] Built target sensor_calibration
+[ 32%] Built target StickYaw
+[ 32%] Built target SlewRate
+[ 32%] Built target Sticks
+[ 32%] Built target SystemIdentification
+[ 32%] Built target tecs
+[ 32%] Built target timesync
+[ 32%] Built target tunes
+[ 32%] Built target variable_length_ringbuffer
+[ 32%] Built target arch_tone_alarm
+[ 32%] Built target WeatherVane
+[ 32%] Built target message_display
+[ 32%] Built target ArmAuthorization
+[ 32%] Built target failure_detector
+[ 32%] Built target failsafe
+[ 32%] Built target MulticopterThrowLaunch
+[ 32%] Built target FlightTask
+[ 32%] Built target runway_takeoff
+[ 32%] Built target launchdetection
+[ 32%] Built target follow_target_estimator
+[ 32%] Built target figure_eight
+[ 32%] Built target GotoControl
+[ 32%] Built target AttitudeControl
+[ 33%] Built target zero_order_hover_thrust_ekf
+[ 35%] Built target PositionControl
+[ 35%] Built target Takeoff
+[ 35%] Built target mission_feasibility_checker
+[ 35%] Built target navigator_mission_route
+[ 35%] Built target geofence_avoidance_planner
+[ 35%] Built target AckermannRateControl
+[ 35%] Built target detect_and_avoid
+[ 35%] Built target AckermannActControl
+[ 35%] Built target AckermannAttControl
+[ 35%] Built target AckermannSpeedControl
+[ 35%] Built target AckermannPosControl
+[ 35%] Built target AckermannAutoMode
+[ 35%] Built target AckermannManualMode
+[ 35%] Built target DifferentialActControl
+[ 35%] Built target AckermannOffboardMode
+[ 35%] Built target DifferentialRateControl
+[ 35%] Built target DifferentialAttControl
+[ 35%] Built target DifferentialSpeedControl
+[ 36%] Built target DifferentialPosControl
+[ 36%] Built target DifferentialAutoMode
+[ 36%] Built target DifferentialManualMode
+[ 36%] Built target MecanumActControl
+[ 36%] Built target MecanumRateControl
+[ 36%] Built target DifferentialOffboardMode
+[ 36%] Built target MecanumAttControl
+[ 36%] Built target MecanumPosControl
+[ 36%] Built target MecanumSpeedControl
+[ 36%] Built target MecanumAutoMode
+[ 36%] Built target MecanumManualMode
+[ 36%] Built target MecanumOffboardMode
+[ 37%] Built target data_validator
+[ 37%] Built target vehicle_acceleration
+[ 39%] Built target vehicle_imu
+[ 39%] Built target vehicle_gps_position
+[ 39%] Built target vehicle_magnetometer
+[ 39%] Built target vehicle_angular_velocity
+[ 39%] Built target vehicle_optical_flow
+[ 39%] Built target events
+[ 39%] Built target crc_cord_state
+[ 40%] Built target synchronization
+[ 41%] Built target examine_stack
+[ 41%] Built target airspeed
+[ 45%] Built target zenohpico_static
+[ 45%] Built target battery
+[ 45%] Built target CollisionPrevention
+[ 45%] Built target ControlAllocation
+[ 45%] Built target ActuatorEffectiveness
+[ 45%] Built target controllib
+[ 45%] Built target drivers_accelerometer
+[ 45%] Built target MotorFailureDetector
+[ 45%] Built target FlightTaskUtility
+[ 45%] Built target FlightTaskFailsafe
+[ 45%] Built target VehicleActuatorEffectiveness
+[ 45%] Built target vehicle_air_data
+[ 45%] Built target vehicle_airspeed
+[ 45%] Built target hashtablez_sampler
+[ 45%] Built target cordz_handle
+[ 45%] Built target cord_internal
+[ 45%] Built target failure_signal_handler
+[ 45%] Built target flags_program_name
+[ 45%] Built target vlog_config_internal
+[ 45%] Built target random_internal_entropy_pool
+[ 45%] Built target fuzztest_logging
+[ 45%] Built target FlightTaskAuto
+[ 45%] Built target FlightTaskDescend
+[ 47%] Built target health_and_arming_checks
+[ 47%] Built target FlightTaskManualAltitude
+[ 47%] Built target FlightTaskTransition
+[ 47%] Built target FlightTaskAutoFollowTarget
+[ 47%] Built target cordz_info
+[ 47%] Built target flags_config
+[ 47%] Built target log_globals
+[ 47%] Built target random_seed_sequences
+[ 47%] Built target fuzztest_type_support
+[ 47%] Built target FlightTaskManualAltitudeSmoothVel
+[ 48%] Built target FlightTaskManualPosition
+[ 48%] Built target cord
+[ 48%] Built target flags_internal
+[ 48%] Built target log_internal_log_sink_set
+[ 48%] Built target fuzztest_seed_seq
+[ 48%] Built target FlightTaskAltitudeCruise
+[ 48%] Built target FlightTaskManualAcceleration
+[ 48%] Built target FlightTaskOrbit
+[ 48%] Built target log_internal_message
+[ 48%] Built target raw_hash_set
+[ 48%] Built target status
+[ 48%] Built target FlightTaskManualAccelerationSlow
+[ 48%] Built target flags_reflection
+[ 48%] Built target log_internal_check_op
+[ 48%] Built target statusor
+[ 50%] Built target flags_usage_internal
+[ 50%] Built target fuzztest_status
+[ 50%] Built target fuzztest_bazel
+[ 50%] Built target fuzztest_remote_file
+[ 50%] Built target re2
+[ 50%] Built target flags_usage
+[ 50%] Built target fuzztest_register_fuzzing_mocks
+[ 50%] Built target fuzztest_configuration
+[ 50%] Built target fuzztest_blob_file
+[ 50%] Built target fuzztest_fuzzing_bit_gen
+[ 50%] Built target fuzztest_regexp_dfa
+[ 50%] Built target flags_parse
+[ 50%] Built target fuzztest_io
+[ 50%] Built target fuzztest_coverage
+[ 50%] Built target fuzztest_fixture_driver
+[ 50%] Built target fuzztest_in_regexp_impl
+[ 50%] Built target gtest
+[ 50%] Built target fuzztest_corpus_database
+[ 50%] Built target fuzztest_in_grammar_impl
+[ 50%] Built target fuzztest_runtime
+[ 50%] Built target fuzztest_compatibility_mode
+[ 50%] Built target fuzztest_registry
+[ 50%] Built target fuzztest_googletest_adaptor
+[ 50%] Built target fuzztest_fuzztest_macros
+[ 50%] Built target fuzztest_init_fuzztest
+[ 50%] Built target fuzztest_fuzztest_gtest_main
+[ 50%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/ActuatorArmed.c.o
+[ 50%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/ActuatorControlsStatus.c.o
+[ 50%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/ActuatorOutputs.c.o
+[ 50%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/ActionRequest.c.o
+[ 50%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/ActuatorServosTrim.c.o
+[ 50%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/AdcReport.c.o
+[ 50%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/ActuatorTest.c.o
+[ 50%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/Airspeed.c.o
+[ 50%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/BatteryInfo.c.o
+[ 50%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/AutotuneAttitudeControlStatus.c.o
+[ 50%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/AirspeedWind.c.o
+[ 50%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/ButtonEvent.c.o
+[ 50%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/CanInterfaceStatus.c.o
+[ 50%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/CameraTrigger.c.o
+[ 50%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/CameraStatus.c.o
+[ 50%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/CameraCapture.c.o
+[ 50%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/CollisionConstraints.c.o
+[ 50%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/CellularStatus.c.o
+[ 50%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/ControlAllocatorStatus.c.o
+[ 50%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/Cpuload.c.o
+[ 50%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/DebugArray.c.o
+[ 50%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/DatamanResponse.c.o
+[ 51%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/DatamanRequest.c.o
+[ 51%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/DebugKeyValue.c.o
+[ 51%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/DebugVect.c.o
+[ 51%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/DebugValue.c.o
+[ 51%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/DeviceInformation.c.o
+[ 51%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/DifferentialPressure.c.o
+[ 51%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/DronecanNodeStatus.c.o
+[ 51%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/DistanceSensor.c.o
+[ 51%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/DistanceSensorModeChangeRequest.c.o
+[ 51%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/Ekf2Timestamps.c.o
+[ 51%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/EscEepromWrite.c.o
+[ 51%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/EscEepromRead.c.o
+[ 51%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/EscReport.c.o
+[ 51%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/EscStatus.c.o
+[ 51%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/EstimatorAidSource1d.c.o
+[ 51%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/EstimatorAidSource2d.c.o
+[ 51%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/EstimatorAidSource3d.c.o
+[ 51%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/EstimatorBias.c.o
+[ 51%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/EstimatorBias3d.c.o
+[ 51%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/EstimatorFusionControl.c.o
+[ 51%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/EstimatorEventFlags.c.o
+[ 51%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/EstimatorInnovations.c.o
+[ 51%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/EstimatorSelectorStatus.c.o
+[ 51%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/EstimatorSensorBias.c.o
+[ 51%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/EstimatorStates.c.o
+[ 51%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/EstimatorStatus.c.o
+[ 51%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/EstimatorStatusFlags.c.o
+[ 51%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/ExternalGimbalManagerStatus.c.o
+[ 51%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/FailsafeFlags.c.o
+[ 51%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/FailureDetectorStatus.c.o
+[ 51%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/FigureEightStatus.c.o
+[ 51%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/FailureInjection.c.o
+[ 51%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/FixedWingLateralGuidanceStatus.c.o
+[ 51%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/FixedWingLateralStatus.c.o
+[ 52%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/FixedWingRunwayControl.c.o
+[ 52%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/FixedWingTakeoffStatus.c.o
+[ 52%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/FlightPhaseEstimation.c.o
+[ 52%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/FollowTarget.c.o
+[ 52%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/FollowTargetStatus.c.o
+[ 52%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/FollowTargetEstimator.c.o
+[ 52%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/FuelTankStatus.c.o
+[ 52%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/GainCompression.c.o
+[ 52%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/GeneratorStatus.c.o
+[ 52%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/GeofenceResult.c.o
+[ 52%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/GeofenceStatus.c.o
+[ 52%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/GimbalControls.c.o
+[ 52%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/GimbalDeviceAttitudeStatus.c.o
+[ 52%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/GimbalDeviceInformation.c.o
+[ 52%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/GimbalDeviceSetAttitude.c.o
+[ 52%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/GimbalManagerInformation.c.o
+[ 52%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/GimbalManagerSetAttitude.c.o
+[ 52%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/GimbalManagerSetManualControl.c.o
+[ 52%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/GimbalManagerSetPitchyaw.c.o
+[ 52%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/GimbalManagerStatus.c.o
+[ 52%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/GpioConfig.c.o
+[ 52%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/GpioIn.c.o
+[ 52%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/GpioOut.c.o
+[ 52%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/GpsDump.c.o
+[ 52%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/GpioRequest.c.o
+[ 52%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/Gripper.c.o
+[ 52%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/HealthReport.c.o
+[ 52%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/HoverThrustEstimate.c.o
+[ 52%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/HeaterStatus.c.o
+[ 52%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/InputRc.c.o
+[ 52%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/InternalCombustionEngineControl.c.o
+[ 52%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/InternalCombustionEngineStatus.c.o
+[ 52%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/IridiumsbdStatus.c.o
+[ 54%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/IrlockReport.c.o
+[ 54%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/LandingGear.c.o
+[ 54%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/LandingTargetInnovations.c.o
+[ 54%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/LandingGearWheel.c.o
+[ 54%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/LandingTargetPose.c.o
+[ 54%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/LaunchDetectionStatus.c.o
+[ 54%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/LedControl.c.o
+[ 54%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/LogMessage.c.o
+[ 54%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/LoggerStatus.c.o
+[ 54%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/MagWorkerData.c.o
+[ 54%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/ManualControlSwitches.c.o
+[ 54%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/MagnetometerBiasEstimate.c.o
+[ 54%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/MavlinkLog.c.o
+[ 54%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/MavlinkTunnel.c.o
+[ 54%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/MessageFormatRequest.c.o
+[ 54%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/MessageFormatResponse.c.o
+[ 54%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/Mission.c.o
+[ 54%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/MissionResult.c.o
+[ 54%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/MountOrientation.c.o
+[ 54%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/NavigatorMissionItem.c.o
+[ 54%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/NavigatorStatus.c.o
+[ 54%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/NeuralControl.c.o
+[ 54%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/NfsUp.c.o
+[ 54%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/NormalizedUnsignedSetpoint.c.o
+[ 54%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/ObstacleDistance.c.o
+[ 54%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/OffboardControlMode.c.o
+[ 54%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/OnboardComputerStatus.c.o
+[ 54%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/OpenDroneIdArmStatus.c.o
+[ 54%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/OpenDroneIdBasicId.c.o
+[ 54%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/OpenDroneIdOperatorId.c.o
+[ 54%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/OpenDroneIdSelfId.c.o
+[ 54%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/OpenDroneIdSystem.c.o
+[ 54%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/OrbTest.c.o
+[ 55%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/OrbTestMedium.c.o
+[ 55%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/OrbTestLarge.c.o
+[ 55%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/OrbitStatus.c.o
+[ 55%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/ParameterSetUsedRequest.c.o
+[ 55%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/ParameterResetRequest.c.o
+[ 55%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/ParameterSetValueRequest.c.o
+[ 55%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/ParameterSetValueResponse.c.o
+[ 55%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/Ping.c.o
+[ 55%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/ParameterUpdate.c.o
+[ 55%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/PositionControllerLandingStatus.c.o
+[ 55%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/PositionControllerStatus.c.o
+[ 55%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/PositionSetpointTriplet.c.o
+[ 55%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/PositionSetpoint.c.o
+[ 55%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/PowerButtonState.c.o
+[ 55%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/PowerMonitor.c.o
+[ 55%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/PpsCapture.c.o
+[ 55%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/PurePursuitStatus.c.o
+[ 55%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/PwmInput.c.o
+[ 55%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/Px4ioStatus.c.o
+[ 55%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/QshellReq.c.o
+[ 55%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/QshellRetval.c.o
+[ 55%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/RadioStatus.c.o
+[ 55%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/RangingBeacon.c.o
+[ 55%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/RcChannels.c.o
+[ 55%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/RateCtrlStatus.c.o
+[ 55%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/RcParameterMap.c.o
+[ 55%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/Rpm.c.o
+[ 55%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/RtcmData.c.o
+[ 55%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/RtlStatus.c.o
+[ 55%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/RtlTimeEstimate.c.o
+[ 55%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/SatelliteInfo.c.o
+[ 55%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/SensorAccelFifo.c.o
+[ 55%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/SensorAccel.c.o
+[ 55%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/SensorAirflow.c.o
+[ 55%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/SensorCombined.c.o
+[ 56%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/SensorBaro.c.o
+[ 56%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/SensorCorrection.c.o
+[ 56%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/SensorGnss.c.o
+[ 56%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/SensorGnssRf.c.o
+[ 56%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/SensorGnssRelative.c.o
+[ 56%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/SensorGnssStatus.c.o
+[ 56%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/SensorGyro.c.o
+[ 56%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/SensorGyroFft.c.o
+[ 56%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/SensorGyroFifo.c.o
+[ 56%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/SensorHygrometer.c.o
+[ 56%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/SensorMag.c.o
+[ 56%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/SensorOpticalFlow.c.o
+[ 56%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/SensorPreflightMag.c.o
+[ 56%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/SensorSelection.c.o
+[ 56%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/SensorTemp.c.o
+[ 56%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/SensorUwb.c.o
+[ 56%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/SensorsStatus.c.o
+[ 56%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/SensorsStatusGnss.c.o
+[ 56%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/SensorsStatusImu.c.o
+[ 56%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/SurfaceVehicleAttitudeSetpoint.c.o
+[ 56%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/SurfaceVehicleAttitudeStatus.c.o
+[ 56%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/SurfaceVehicleCourseSetpoint.c.o
+[ 56%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/SurfaceVehicleRateSetpoint.c.o
+[ 56%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/SurfaceVehiclePositionSetpoint.c.o
+[ 56%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/SurfaceVehicleRateStatus.c.o
+[ 56%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/SurfaceVehicleSpeedSetpoint.c.o
+[ 56%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/SurfaceVehicleSpeedStatus.c.o
+[ 56%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/SurfaceVehicleThrustSetpoint.c.o
+[ 56%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/SurfaceVehicleSteeringSetpoint.c.o
+[ 56%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/SystemPower.c.o
+[ 56%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/TaskStackInfo.c.o
+[ 56%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/TakeoffStatus.c.o
+[ 58%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/TelemetryStatus.c.o
+[ 58%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/TecsStatus.c.o
+[ 58%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/TiltrotorExtraControls.c.o
+[ 58%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/TimesyncStatus.c.o
+[ 58%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/TrajectorySetpoint6dof.c.o
+[ 58%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/TransponderReport.c.o
+[ 58%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/TuneControl.c.o
+[ 58%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/UavcanFirmwareUpdate.c.o
+[ 58%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/UavcanParameterRequest.c.o
+[ 58%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/UavcanParameterValue.c.o
+[ 58%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/UlogStream.c.o
+[ 58%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/UlogStreamAck.c.o
+[ 58%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/VehicleAcceleration.c.o
+[ 58%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/VehicleAirData.c.o
+[ 58%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/VehicleConstraints.c.o
+[ 58%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/VehicleControlMode.c.o
+[ 58%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/VehicleGnss.c.o
+[ 58%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/VehicleGnssHeading.c.o
+[ 58%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/VehicleImuStatus.c.o
+[ 58%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/VehicleImu.c.o
+[ 58%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/VehicleLocalPositionSetpoint.c.o
+[ 58%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/VehicleMagnetometer.c.o
+[ 58%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/VehicleOpticalFlow.c.o
+[ 58%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/VehicleOpticalFlowVel.c.o
+[ 58%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/VehicleRoi.c.o
+[ 58%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/VehicleThrustSetpoint.c.o
+[ 58%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/VehicleTorqueSetpoint.c.o
+[ 58%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/VelocityLimits.c.o
+[ 58%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/Vtx.c.o
+[ 58%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/WheelEncoders.c.o
+[ 58%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/YawEstimatorStatus.c.o
+[ 58%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/ActuatorMotors.c.o
+[ 58%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/ActuatorServos.c.o
+[ 58%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/AirspeedValidated.c.o
+[ 59%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/ArmingCheckReply.c.o
+[ 59%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/ArmingCheckRequest.c.o
+[ 59%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/AuxGlobalPosition.c.o
+[ 59%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/BatteryStatus.c.o
+[ 59%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/ConfigOverrides.c.o
+[ 59%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/Event.c.o
+[ 59%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/FixedWingLateralSetpoint.c.o
+[ 59%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/FixedWingLongitudinalSetpoint.c.o
+[ 59%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/GotoSetpoint.c.o
+[ 59%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/HomePosition.c.o
+[ 59%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/LateralControlConfiguration.c.o
+[ 59%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/LongitudinalControlConfiguration.c.o
+[ 59%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/ManualControlSetpoint.c.o
+[ 59%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/ModeCompleted.c.o
+[ 59%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/RaptorInput.c.o
+[ 59%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/RaptorStatus.c.o
+[ 59%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/RegisterExtComponentReply.c.o
+[ 59%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/RegisterExtComponentRequest.c.o
+[ 59%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/SetpointConfig.c.o
+[ 59%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/SetpointConfigReply.c.o
+[ 59%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/TrajectorySetpoint.c.o
+[ 59%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/UnregisterExtComponent.c.o
+[ 59%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/VehicleAttitude.c.o
+[ 59%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/VehicleAngularVelocity.c.o
+[ 59%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/VehicleAttitudeSetpoint.c.o
+[ 59%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/VehicleCommand.c.o
+[ 59%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/VehicleGlobalPosition.c.o
+[ 59%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/VehicleCommandAck.c.o
+[ 59%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/VehicleOdometry.c.o
+[ 59%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/VehicleLandDetected.c.o
+[ 59%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/VehicleLocalPosition.c.o
+[ 59%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/VehicleRatesSetpoint.c.o
+[ 59%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/VtolVehicleStatus.c.o
+[ 59%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/VehicleStatus.c.o
+[ 60%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/Wind.c.o
+[ 60%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/DetectAndAvoid.c.o
+[ 60%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/DetectAndAvoidMostUrgent.c.o
+[ 60%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/TargetGnss.c.o
+[ 60%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/VteInput.c.o
+[ 60%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/VtePosition.c.o
+[ 60%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/VteAidSource1d.c.o
+[ 60%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/VteOrientation.c.o
+[ 60%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/VteAidSource3d.c.o
+[ 60%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/VteBiasInitStatus.c.o
+[ 60%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/FiducialMarkerPosReport.c.o
+[ 60%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/PrecLandStatus.c.o
+[ 60%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/FiducialMarkerYawReport.c.o
+[ 60%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/PrecTakeoffStatus.c.o
+[ 60%] Linking CXX static library libuorb_msgs.a
+[ 83%] Built target uorb_msgs
+[ 83%] Built target uORB
+[ 83%] Built target lib__cdev__test__cdev_test
+[ 83%] Built target lib__rc__rc_tests
+[ 83%] Built target lib__controllib__controllib_test
+[ 83%] Built target gnss
+[ 83%] Built target drivers__distance_sensor__lightware_laser_serial
+[ 85%] Built target drivers__camera_trigger
+[ 85%] Built target modules__uORB__uORB_tests
+[ 85%] Built target lib__work_queue__test__wqueue_test
+[ 85%] Built target driver__septentrio
+[ 85%] Built target drivers__distance_sensor__lightware_laser_serial__tests
+[ 85%] Built target drivers__gps
+[ 85%] Built target drivers__osd__msp_osd
+[ 85%] Built target drivers__tone_alarm
+[ 85%] Built target drivers__rc__crsf_rc
+[ 85%] Built target drivers__vtx
+[ 85%] Built target drivers__vtxtable
+[ 85%] Built target modules__airspeed_selector
+[ 85%] Built target modules__airship_att_control
+[ 86%] Built target modules__attitude_estimator_q
+[ 86%] Built target modules__camera_feedback
+[ 86%] Built target modules__control_allocator
+[ 86%] Built target modules__dataman
+[ 86%] Built target modules__commander
+[ 86%] Built target modules__events
+[ 86%] Built target modules__failure_injection_manager
+[ 89%] Built target modules__ekf2
+[ 89%] Built target modules__flight_mode_manager
+[ 89%] Built target modules__fw_att_control
+[ 89%] Built target fw_autotune_attitude_control
+[ 89%] Built target modules__fw_lateral_longitudinal_control
+[ 89%] Built target modules__fw_mode_manager
+[ 89%] Built target modules__fw_rate_control
+[ 89%] Built target drivers__gimbal
+[ 90%] Built target modules__gyro_calibration
+[ 90%] Built target modules__gyro_fft
+[ 90%] Built target modules__land_detector
+[ 90%] Built target modules__load_mon
+[ 90%] Built target modules__local_position_estimator
+[ 91%] Built target modules__logger
+[ 91%] Built target modules__manual_control
+[ 91%] Built target modules__mag_bias_estimator
+[ 91%] Built target modules__mc_att_control
+[ 91%] Built target modules__mc_hover_thrust_estimator
+[ 91%] Built target mc_autotune_attitude_control
+[ 91%] Built target modules__mc_pos_control
+[ 93%] Built target modules__mavlink
+[ 93%] Built target modules__mc_rate_control
+[ 93%] Built target modules__rc_update
+[ 94%] Built target modules__navigator
+[ 94%] Built target modules__payload_deliverer
+[ 94%] Built target modules__replay
+[ 94%] Built target modules__rover_mecanum
+[ 94%] Built target modules__rover_differential
+[ 94%] Built target modules__rover_ackermann
+[ 94%] Built target modules__sensors
+[ 94%] Built target modules__simulation__battery_simulator
+[ 94%] Built target modules__simulation__pwm_out_sim
+[ 94%] Built target modules__simulation__sensor_agp_sim
+[ 94%] Built target modules__simulation__sensor_airspeed_sim
+[ 95%] Built target modules__simulation__senosr_mag_sim
+[ 95%] Built target modules__simulation__sensor_gps_sim
+[ 95%] Built target modules__simulation__sensor_baro_sim
+[ 95%] Built target modules__simulation__simulator_mavlink
+[ 95%] Built target modules__simulation__simulator_sih
+[ 95%] Built target modules__simulation__system_power_simulator
+[ 95%] Built target modules__temperature_compensation
+[ 95%] Built target modules__uuv_att_control
+[ 95%] Built target modules__uuv_pos_control
+[ 95%] Built target modules__uxrce_dds_client
+[ 97%] Built target modules__vision_target_estimator
+[ 97%] Built target systemcmds__actuator_test
+[ 97%] Built target modules__vtol_att_control
+[ 97%] Built target systemcmds__bsondump
+[ 97%] Building CXX object src/modules/zenoh/CMakeFiles/modules__zenoh.dir/zenoh.cpp.o
+[ 97%] Built target systemcmds__dyn
+[ 97%] Built target systemcmds__failure
+[ 97%] Built target systemcmds__led_control
+[ 97%] Built target systemcmds__param
+[ 97%] Built target systemcmds__perf
+[ 97%] Built target systemcmds__sd_bench
+[ 97%] Built target systemcmds__shutdown
+[ 97%] Built target systemcmds__system_time
+[ 97%] Built target systemcmds__tests__hrt_test
+[ 97%] Built target systemcmds__topic_listener
+[ 98%] Built target systemcmds__tests
+[100%] Built target systemcmds__tune_control
+[100%] Built target systemcmds__uorb
+[100%] Built target systemcmds__ver
+[100%] Built target systemcmds__work_queue
+[100%] Built target modules__fake_gps
+[100%] Built target modules__fake_imu
+[100%] Built target examples__fake_magnetometer
+[100%] Built target examples__hello
+[100%] Built target examples__px4_mavlink_debug
+[100%] Built target examples__px4_simple_app
+[100%] Built target examples__work_item
+[100%] Linking CXX static library libmodules__zenoh.a
+[100%] Built target modules__zenoh
+[100%] Building CXX object platforms/posix/CMakeFiles/mavlink_fuzz_tests.dir/src/px4/common/mavlink_fuzz_tests.cpp.o
+[100%] Linking CXX executable ../../mavlink_fuzz_tests
+[100%] Built target mavlink_fuzz_tests

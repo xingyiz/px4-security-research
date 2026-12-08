@@ -1,0 +1,1821 @@
+ps: stdin: not a terminal
+# Strip BUILD_DIR_SUFFIX (e.g. _replay, _failsafe_web) from CONFIG so the
+# board lookup in cmake/px4_config.cmake sees the bare <vendor>_<model>_<label>
+# even when the build dir is suffixed for variant builds.
+-- PX4_GIT_TAG: v1.18.0-beta1-1803-gb5f21ea520
+-- PX4 config file: /Users/xingyiz/va-workflow/px4-security-research/PX4-Autopilot-main-test/boards/px4/sitl/test.px4board
+-- PLATFORM posix
+-- NOLOCKSTEP y
+-- ROMFSROOT px4fmu_common
+-- TESTING y
+-- ETHERNET y
+-- ROOT_PATH ./fs
+-- FS_ROOT_PATH .
+-- PARAM_FILE /fs/mtd_params
+-- PX4 config: px4_sitl_test
+-- PX4 platform: posix
+-- PX4 lockstep: disabled
+-- cmake build type: AddressSanitizer
+-- AddressSanitizer enabled
+-- ccache enabled (export CCACHE_DISABLE=1 to disable)
+-- Adding fuzztest
+CMake Warning at build/px4_sitl_test/_deps/abseil-cpp-src/CMakeLists.txt:177 (message):
+    The default and system-level install directories are unsupported except in LTS   releases of Abseil.  Please set CMAKE_INSTALL_PREFIX to install Abseil in your   source or build tree directly.    
+
+
+-- Building without demo. To enable demo build use: -DWITH_DEMO=True
+Synchronizing submodule url for 'src/lib/cdrstream/cyclonedds'
+Submodule path 'src/lib/cdrstream/cyclonedds': checked out '314887ca403c2fb0a0316add22672102936ed36c'
+-- Configuring idlc :/Users/xingyiz/va-workflow/px4-security-research/PX4-Autopilot-main-test/build/px4_sitl_test/msg/idlc
+-- Building idlc :/Users/xingyiz/va-workflow/px4-security-research/PX4-Autopilot-main-test/build/px4_sitl_test/msg/idlc
+-- ADDING TEST STUBS
+-- Could NOT find gz-transport (missing: gz-transport_DIR)
+-- Gazebo simulation bridge module disabled: missing dependencies
+-- Could NOT find Protobuf (missing: Protobuf_LIBRARIES Protobuf_INCLUDE_DIR) 
+-- Could NOT find gz-transport (missing: gz-transport_DIR)
+-- Could NOT find gz-sim (missing: gz-sim_DIR)
+-- Could NOT find gz-sensors (missing: gz-sensors_DIR)
+-- Could NOT find gz-plugin (missing: gz-plugin_DIR)
+-- SIH terrain (DEM) support disabled: libtiff, libgeotiff or PROJ not found
+-- ROMFS: ROMFS/px4fmu_common
+-- Configuring done (17.4s)
+-- Generating done (10.4s)
+-- Build files have been written to: /Users/xingyiz/va-workflow/px4-security-research/PX4-Autopilot-main-test/build/px4_sitl_test
+[  1%] Built target leak_check
+[  1%] Built target events_header
+[  1%] Built target vtest_derivation_prebuilt
+[  1%] Built target uorb_headers
+[  1%] Built target flighttasks_generated
+[  1%] Built target git_cyclonedds
+[  1%] Building CXX object boards/px4/sitl/src/CMakeFiles/drivers_board.dir/board_shutdown.cpp.o
+[  1%] Built target git_rosidl
+[  1%] Built target ver_gen
+[  1%] Building CXX object src/lib/geo/CMakeFiles/geo.dir/geo.cpp.o
+[  1%] Building CXX object src/lib/world_magnetic_model/CMakeFiles/world_magnetic_model.dir/geo_mag_declination.cpp.o
+[  1%] Building C object boards/px4/sitl/src/CMakeFiles/drivers_board.dir/sitl_led.c.o
+[  1%] Built target output_functions_header
+[  1%] Built target git_mavlink_v2
+[  1%] Linking CXX static library libdrivers_board.a
+[  1%] Built target git_micro_xrce_dds_client
+[  1%] Built target topic_bridge_files
+[  1%] Linking CXX static library libworld_magnetic_model.a
+[  1%] Linking CXX static library libgeo.a
+[  1%] Built target drivers_board
+[  1%] Built target uorb_ucdr_headers
+[  1%] Built target git_zenoh-pico
+[  1%] Built target world_magnetic_model
+[  1%] Built target geo
+[  1%] Built target default_topics_config
+[  1%] Generating px4 event json file from source
+[  2%] Generating actuators.json
+[  2%] Generating serial_params.c
+[  2%] Generating Zenoh Topic Code
+[  2%] Built target zenoh_topics
+[  2%] Built target git_gps_devices
+[  2%] Building CXX object src/lib/wind_estimator/CMakeFiles/wind_estimator.dir/WindEstimator.cpp.o
+[  2%] Generating combined event json file
+[  2%] Linking CXX static library libwind_estimator.a
+[  2%] Built target wind_estimator
+[  2%] Building CXX object src/modules/commander/ModeUtil/CMakeFiles/mode_util.dir/setpoint_types.cpp.o
+[  2%] Linking CXX static library libmode_util.a
+[  2%] Built target mode_util
+[  4%] Building CXX object src/modules/ekf2/EKF/bias_estimator/CMakeFiles/bias_estimator.dir/bias_estimator.cpp.o
+[  4%] Built target events_json
+[  4%] Built target actuators_json
+[  4%] Building CXX object src/lib/lat_lon_alt/CMakeFiles/lat_lon_alt.dir/lat_lon_alt.cpp.o
+[  4%] Building CXX object src/modules/ekf2/EKF/yaw_estimator/CMakeFiles/yaw_estimator.dir/EKFGSF_yaw.cpp.o
+[  4%] Linking CXX static library libbias_estimator.a
+[  4%] Built target bias_estimator
+[  4%] Linking CXX static library liblat_lon_alt.a
+[  4%] Built target random_internal_platform
+[  4%] Built target lat_lon_alt
+[  4%] Built target log_severity
+[  4%] Built target spinlock_wait
+[  4%] Built target exponential_biased
+[  4%] Built target utf8_for_code_point
+[  4%] Built target civil_time
+[  4%] Built target strerror
+[  4%] Built target time_zone
+[  4%] Linking CXX static library libyaw_estimator.a
+[  4%] Built target flags_commandlineflag_internal
+[  4%] Built target log_internal_nullguard
+[  4%] Built target yaw_estimator
+[  4%] Built target fuzztest_sha1
+[  4%] Built target random_internal_randen_slow
+[  4%] Building CXX object src/lib/tinybson/CMakeFiles/tinybson.dir/tinybson.cpp.o
+[  4%] Building C object platforms/common/work_queue/CMakeFiles/work_queue.dir/hrt_queue.c.o
+[  4%] Building CXX object src/lib/perf/CMakeFiles/perf.dir/perf_counter.cpp.o
+[  4%] Building C object platforms/common/work_queue/CMakeFiles/work_queue.dir/hrt_thread.c.o
+[  4%] Generating parameters.xml
+[  4%] Linking CXX static library libtinybson.a
+[  4%] Building C object platforms/common/work_queue/CMakeFiles/work_queue.dir/hrt_work_cancel.c.o
+[  4%] Linking CXX static library libperf.a
+[  4%] Built target tinybson
+[  4%] Building C object platforms/common/work_queue/CMakeFiles/work_queue.dir/work_cancel.c.o
+[  4%] Built target perf
+[  4%] Building C object src/lib/version/CMakeFiles/version.dir/version.c.o
+[  4%] Building C object platforms/common/work_queue/CMakeFiles/work_queue.dir/work_lock.c.o
+[  4%] Building C object platforms/common/work_queue/CMakeFiles/work_queue.dir/work_queue.c.o
+[  4%] Linking C static library libversion.a
+[  4%] Built target version
+[  4%] Building C object platforms/common/work_queue/CMakeFiles/work_queue.dir/work_thread.c.o
+[  4%] Built target mavlink_c_generate_uavionix
+[  4%] Performing configure step for 'libmicroxrceddsclient_project'
+[  4%] Linking C static library libwork_queue.a
+[ 14%] Built target uorb_cdrstream_generate
+[ 14%] Building CXX object src/modules/ekf2/EKF/output_predictor/CMakeFiles/output_predictor.dir/output_predictor.cpp.o
+[ 14%] Built target work_queue
+[ 14%] Built target random_internal_randen_hwaes_impl
+-- libmicroxrceddsclient_project configure command succeeded.  See also /Users/xingyiz/va-workflow/px4-security-research/PX4-Autopilot-main-test/build/px4_sitl_test/src/modules/uxrce_dds_client/src/libmicroxrceddsclient_project-stamp/libmicroxrceddsclient_project-configure-*.log
+[ 14%] Built target raw_logging_internal
+[ 14%] Performing build step for 'libmicroxrceddsclient_project'
+[ 14%] Generating px4_parameters.hpp
+-- libmicroxrceddsclient_project build command succeeded.  See also /Users/xingyiz/va-workflow/px4-security-research/PX4-Autopilot-main-test/build/px4_sitl_test/src/modules/uxrce_dds_client/src/libmicroxrceddsclient_project-stamp/libmicroxrceddsclient_project-build-*.log
+[ 14%] Performing install step for 'libmicroxrceddsclient_project'
+[ 14%] Building CXX object src/lib/parameters/CMakeFiles/parameters.dir/parameters.cpp.o
+[ 14%] Linking CXX static library liboutput_predictor.a
+-- libmicroxrceddsclient_project install command succeeded.  See also /Users/xingyiz/va-workflow/px4-security-research/PX4-Autopilot-main-test/build/px4_sitl_test/src/modules/uxrce_dds_client/src/libmicroxrceddsclient_project-stamp/libmicroxrceddsclient_project-install-*.log
+[ 14%] Built target output_predictor
+[ 14%] Completed 'libmicroxrceddsclient_project'
+[ 14%] Built target parameters_xml
+[ 16%] Generating Mavlink development: src/modules/mavlink/mavlink/message_definitions/v1.0/development.xml
+[ 16%] Built target libmicroxrceddsclient_project
+[ 16%] Generating uORB compatible IDL headers
+[ 16%] Generating component_general.json and checksums.h
+[ 16%] Building CXX object src/lib/parameters/CMakeFiles/parameters.dir/autosave.cpp.o
+[ 16%] Built target component_general_json
+[ 16%] Built target random_internal_randen_hwaes
+[ 16%] Linking CXX static library libparameters.a
+[ 16%] Built target throw_delegate
+[ 17%] Built target parameters
+[ 17%] Built target base
+[ 17%] Built target debugging_internal
+[ 17%] Built target cordz_functions
+[ 17%] Built target malloc_internal
+[ 17%] Built target tracing_internal
+[ 17%] Built target stacktrace
+[ 17%] Built target mavlink_c_generate
+[ 17%] Built target decode_rust_punycode
+[ 17%] Built target city
+[ 17%] Built target log_internal_conditions
+[ 17%] Built target fuzztest_hash
+[ 17%] Built target random_seed_gen_exception
+[ 17%] Built target uorb_idl_header
+[ 17%] Built target random_internal_randen
+[ 18%] Generating ../romfs_files.tar
+[ 18%] Building CXX object platforms/common/px4_work_queue/CMakeFiles/px4_work_queue.dir/ScheduledWorkItem.cpp.o
+[ 18%] Built target string_view
+[ 18%] Built target strings_internal
+[ 18%] ROMFS: copying, generating airframes
+[ 18%] Built target int128
+[ 18%] Built target crc_cpu_detect
+[ 20%] Built target graphcycles_internal
+[ 20%] Built target demangle_rust
+[ 20%] Building CXX object platforms/common/px4_work_queue/CMakeFiles/px4_work_queue.dir/WorkItem.cpp.o
+[ 20%] Built target low_level_hash
+[ 20%] Built target fuzztest_utf
+[ 20%] Building CXX object platforms/common/px4_work_queue/CMakeFiles/px4_work_queue.dir/WorkItemSingleShot.cpp.o
+[ 20%] Building CXX object platforms/common/px4_work_queue/CMakeFiles/px4_work_queue.dir/WorkQueue.cpp.o
+[ 20%] Built target strings
+[ 21%] Building CXX object platforms/common/px4_work_queue/CMakeFiles/px4_work_queue.dir/WorkQueueManager.cpp.o
+[ 22%] Built target crc_internal
+[ 22%] Built target time
+[ 22%] Built target demangle_internal
+[ 22%] Built target flags_commandlineflag
+[ 22%] Linking CXX static library libpx4_work_queue.a
+[ 22%] Built target hash
+[ 22%] Built target log_internal_globals
+[ 22%] Built target px4_work_queue
+[ 22%] Built target log_internal_proto
+[ 22%] Built target log_internal_fnmatch
+[ 22%] Built target log_sink
+[ 22%] Built target random_distributions
+[ 22%] Built target random_internal_seed_material
+[ 22%] Building C object platforms/common/CMakeFiles/px4_platform.dir/board_common.c.o
+[ 22%] Built target kernel_timeout_internal
+[ 24%] Built target str_format_internal
+[ 24%] Building C object platforms/common/CMakeFiles/px4_platform.dir/board_identity.c.o
+[ 24%] Built target symbolize
+[ 24%] Built target flags_private_handle_accessor
+[ 24%] Built target log_internal_format
+[ 24%] Building CXX object platforms/common/CMakeFiles/px4_platform.dir/external_reset_lockout.cpp.o
+[ 24%] Built target log_internal_structured_proto
+[ 24%] Built target examine_stack
+[ 24%] Building CXX object platforms/common/CMakeFiles/px4_platform.dir/i2c.cpp.o
+[ 24%] Built target fuzztest_serialization
+[ 24%] Building CXX object platforms/common/CMakeFiles/px4_platform.dir/i2c_spi_buses.cpp.o
+[ 24%] Built target crc32c
+[ 24%] Building CXX object platforms/common/CMakeFiles/px4_platform.dir/module.cpp.o
+[ 24%] Building CXX object platforms/common/CMakeFiles/px4_platform.dir/module_params.cpp.o
+[ 25%] Built target synchronization
+[ 25%] Built target flags_marshalling
+[ 25%] ROMFS: copying extras
+[ 25%] Built target hashtablez_sampler
+[ 25%] Building CXX object platforms/common/CMakeFiles/px4_platform.dir/px4_cli.cpp.o
+[ 25%] Building CXX object platforms/common/CMakeFiles/px4_platform.dir/shutdown.cpp.o
+[ 25%] Built target vlog_config_internal
+[ 25%] Built target romfs_gen_files_target
+[ 25%] Building CXX object platforms/common/CMakeFiles/px4_platform.dir/spi.cpp.o
+[ 25%] Built target failure_signal_handler
+[ 25%] Building C object platforms/common/CMakeFiles/px4_platform.dir/pab_manifest.c.o
+[ 25%] Built target fuzztest_logging
+[ 25%] Built target random_internal_entropy_pool
+[ 25%] Building CXX object platforms/common/CMakeFiles/px4_platform.dir/px4_log.cpp.o
+[ 25%] Building CXX object platforms/common/CMakeFiles/px4_platform.dir/px4_log_history.cpp.o
+[ 25%] Built target crc_cord_state
+[ 25%] Built target cordz_handle
+[ 25%] Built target flags_program_name
+[ 25%] Built target log_globals
+[ 27%] Built target fuzztest_type_support
+[ 27%] Linking CXX static library libpx4_platform.a
+[ 27%] Built target random_seed_sequences
+[ 27%] Built target flags_config
+[ 27%] Built target cord_internal
+[ 27%] Built target px4_platform
+[ 27%] Built target log_internal_log_sink_set
+[ 27%] Built target fuzztest_seed_seq
+[ 27%] Built target cordz_info
+[ 28%] Built target flags_internal
+[ 28%] Built target log_internal_message
+[ 28%] Building CXX object platforms/posix/src/px4/common/px4_daemon/CMakeFiles/px4_daemon.dir/client.cpp.o
+[ 28%] Building CXX object platforms/posix/src/px4/common/px4_daemon/CMakeFiles/px4_daemon.dir/server.cpp.o
+[ 28%] Built target cord
+[ 28%] Building CXX object platforms/posix/src/px4/common/px4_daemon/CMakeFiles/px4_daemon.dir/server_io.cpp.o
+[ 28%] Built target log_internal_check_op
+[ 28%] Built target status
+[ 28%] Built target raw_hash_set
+[ 28%] Built target fuzztest_bazel
+[ 28%] Built target fuzztest_register_fuzzing_mocks
+[ 28%] Built target fuzztest_status
+[ 28%] Built target statusor
+[ 28%] Built target flags_reflection
+[ 28%] Built target fuzztest_fuzzing_bit_gen
+[ 28%] Built target fuzztest_configuration
+[ 28%] Built target flags_usage_internal
+[ 28%] Built target fuzztest_remote_file
+[ 28%] Built target fuzztest_coverage
+[ 28%] Built target fuzztest_fixture_driver
+[ 28%] Built target re2
+[ 28%] Built target flags_usage
+[ 28%] Built target fuzztest_blob_file
+[ 28%] Built target fuzztest_regexp_dfa
+[ 28%] Built target flags_parse
+[ 28%] Built target fuzztest_io
+[ 29%] Built target fuzztest_in_regexp_impl
+[ 29%] Linking CXX static library libpx4_daemon.a
+[ 29%] Built target gtest
+[ 29%] Built target fuzztest_corpus_database
+[ 29%] Built target fuzztest_in_grammar_impl
+[ 29%] Built target px4_daemon
+[ 29%] Built target fuzztest_runtime
+[ 29%] Building CXX object platforms/posix/src/px4/common/CMakeFiles/px4_layer.dir/px4_posix_impl.cpp.o
+[ 31%] Building CXX object platforms/posix/src/px4/common/CMakeFiles/px4_layer.dir/__/__/__/__/common/module_base.cpp.o
+[ 31%] Building CXX object platforms/posix/src/px4/common/CMakeFiles/px4_layer.dir/tasks.cpp.o
+[ 31%] Built target fuzztest_compatibility_mode
+[ 31%] Building CXX object platforms/posix/src/px4/common/CMakeFiles/px4_layer.dir/px4_sem.cpp.o
+[ 31%] Built target fuzztest_registry
+[ 31%] Building CXX object platforms/posix/src/px4/common/CMakeFiles/px4_layer.dir/px4_init.cpp.o
+[ 31%] Building CXX object platforms/posix/src/px4/common/CMakeFiles/px4_layer.dir/drv_hrt.cpp.o
+[ 31%] Building CXX object platforms/posix/src/px4/common/CMakeFiles/px4_layer.dir/cpuload.cpp.o
+[ 31%] Building CXX object platforms/posix/src/px4/common/CMakeFiles/px4_layer.dir/print_load.cpp.o
+[ 31%] Building CXX object platforms/posix/src/px4/common/CMakeFiles/px4_layer.dir/SerialImpl.cpp.o
+[ 31%] Built target fuzztest_googletest_adaptor
+[ 31%] Built target fuzztest_fuzztest_macros
+[ 31%] Built target fuzztest_init_fuzztest
+[ 31%] Building CXX object test/fuzztest/fuzztest/CMakeFiles/fuzztest_fuzztest_gtest_main.dir/fuzztest_gtest_main.cc.o
+[ 31%] Linking CXX static library libpx4_layer.a
+[ 31%] Built target px4_layer
+[ 31%] Building CXX object src/lib/events/CMakeFiles/events.dir/events.cpp.o
+[ 31%] Built target cdr
+[ 31%] Building CXX object src/lib/cdev/CMakeFiles/cdev.dir/CDev.cpp.o
+[ 31%] Built target heatshrink
+[ 31%] Linking CXX static library libevents.a
+[ 31%] Building CXX object src/lib/cdev/CMakeFiles/cdev.dir/posix/cdev_platform.cpp.o
+[ 31%] Built target events
+[ 31%] Building CXX object src/lib/dataman_client/CMakeFiles/dataman_client.dir/DatamanClient.cpp.o
+[ 31%] Linking CXX static library libcdev.a
+[ 31%] Built target cdev
+[ 31%] Building CXX object src/lib/systemlib/CMakeFiles/systemlib.dir/mavlink_log.cpp.o
+[ 31%] Linking CXX static library libdataman_client.a
+[ 31%] Linking CXX static library libsystemlib.a
+[ 31%] Built target dataman_client
+[ 31%] Built target systemlib
+[ 31%] Building CXX object src/lib/circuit_breaker/CMakeFiles/circuit_breaker.dir/circuit_breaker.cpp.o
+[ 32%] Building CXX object src/lib/conversion/CMakeFiles/conversion.dir/rotation.cpp.o
+[ 32%] Linking CXX static library libcircuit_breaker.a
+[ 32%] Built target circuit_breaker
+[ 32%] Linking CXX static library libconversion.a
+[ 32%] Building CXX object src/lib/failure_injection/CMakeFiles/failure_injection.dir/FailureInjection.cpp.o
+[ 32%] Built target conversion
+[ 32%] Building CXX object src/modules/sensors/data_validator/CMakeFiles/data_validator.dir/DataValidator.cpp.o
+[ 32%] Linking CXX static library libfailure_injection.a
+[ 32%] Linking CXX static library libfuzztest_fuzztest_gtest_main.a
+[ 32%] Building CXX object src/modules/sensors/data_validator/CMakeFiles/data_validator.dir/DataValidatorGroup.cpp.o
+[ 32%] Built target failure_injection
+[ 32%] Built target fuzztest_fuzztest_gtest_main
+[ 32%] Building CXX object src/lib/atmosphere/CMakeFiles/atmosphere.dir/atmosphere.cpp.o
+[ 32%] Building CXX object src/lib/sensor_calibration/CMakeFiles/sensor_calibration.dir/Accelerometer.cpp.o
+[ 32%] Linking CXX static library libdata_validator.a
+[ 32%] Linking CXX static library libatmosphere.a
+[ 32%] Built target data_validator
+[ 32%] Building CXX object src/lib/mathlib/CMakeFiles/mathlib.dir/math/test/test.cpp.o
+[ 32%] Built target atmosphere
+[ 32%] Building CXX object src/lib/gnss/CMakeFiles/gnss_checks.dir/gnss_checks.cpp.o
+[ 32%] Building CXX object src/lib/sensor_calibration/CMakeFiles/sensor_calibration.dir/Barometer.cpp.o
+[ 32%] Building CXX object src/lib/mathlib/CMakeFiles/mathlib.dir/math/WhiteGaussianNoise.cpp.o
+[ 32%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/action_request.cpp.o
+[ 32%] Linking CXX static library libmathlib.a
+[ 32%] Linking CXX static library libgnss_checks.a
+[ 32%] Building CXX object src/lib/sensor_calibration/CMakeFiles/sensor_calibration.dir/DifferentialPressure.cpp.o
+[ 32%] Built target mathlib
+[ 32%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/actuator_armed.cpp.o
+[ 32%] Built target gnss_checks
+[ 32%] Building CXX object src/modules/sensors/vehicle_optical_flow/CMakeFiles/vehicle_optical_flow.dir/VehicleOpticalFlow.cpp.o
+[ 32%] Building CXX object src/lib/battery/CMakeFiles/battery.dir/battery.cpp.o
+[ 32%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/actuator_controls_status.cpp.o
+[ 32%] Building CXX object src/lib/sensor_calibration/CMakeFiles/sensor_calibration.dir/Gyroscope.cpp.o
+[ 32%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/actuator_outputs.cpp.o
+[ 32%] Linking CXX static library libbattery.a
+[ 32%] Building CXX object src/lib/sensor_calibration/CMakeFiles/sensor_calibration.dir/Magnetometer.cpp.o
+[ 32%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/actuator_servos_trim.cpp.o
+[ 32%] Linking CXX static library libvehicle_optical_flow.a
+[ 32%] Built target battery
+[ 32%] Building CXX object src/modules/navigator/CMakeFiles/navigator_mission_route.dir/mission_route_types.cpp.o
+[ 32%] Built target vehicle_optical_flow
+[ 32%] Building CXX object src/modules/navigator/MissionFeasibility/CMakeFiles/mission_feasibility_checker.dir/FeasibilityChecker.cpp.o
+[ 32%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/actuator_test.cpp.o
+[ 32%] Building CXX object src/modules/navigator/CMakeFiles/navigator_mission_route.dir/mission_route_land_approaches.cpp.o
+[ 32%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/adc_report.cpp.o
+[ 32%] Building CXX object src/lib/sensor_calibration/CMakeFiles/sensor_calibration.dir/Utilities.cpp.o
+[ 32%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/airspeed.cpp.o
+[ 32%] Linking CXX static library libmission_feasibility_checker.a
+[ 32%] Linking CXX static library libnavigator_mission_route.a
+[ 32%] Linking CXX static library libsensor_calibration.a
+[ 32%] Built target navigator_mission_route
+[ 32%] Built target mission_feasibility_checker
+[ 32%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/airspeed_wind.cpp.o
+[ 32%] Built target sensor_calibration
+[ 32%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/autotune_attitude_control_status.cpp.o
+[ 32%] Built target dijkstra
+[ 32%] Building CXX object src/lib/geofence/CMakeFiles/geofence_utils.dir/geofence_utils.cpp.o
+[ 32%] Building CXX object src/lib/adsb/CMakeFiles/adsb.dir/AdsbConflict.cpp.o
+[ 32%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/battery_info.cpp.o
+[ 32%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/button_event.cpp.o
+[ 32%] Building CXX object src/lib/adsb/CMakeFiles/adsb.dir/ConflictTracker.cpp.o
+[ 32%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/camera_capture.cpp.o
+[ 32%] Building CXX object src/lib/motion_planning/CMakeFiles/motion_planning.dir/HeadingSmoothing.cpp.o
+[ 32%] Linking CXX static library libgeofence_utils.a
+[ 32%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/camera_status.cpp.o
+[ 32%] Building CXX object src/lib/adsb/CMakeFiles/adsb.dir/DaaActionPolicy.cpp.o
+[ 32%] Built target geofence_utils
+[ 32%] Building CXX object src/lib/motion_planning/CMakeFiles/motion_planning.dir/ManualVelocitySmoothingZ.cpp.o
+[ 32%] Building CXX object src/lib/rtl/CMakeFiles/rtl_time_estimator.dir/rtl_time_estimator.cpp.o
+[ 32%] Building CXX object src/lib/adsb/CMakeFiles/adsb.dir/DaaEncodedId.cpp.o
+[ 32%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/camera_trigger.cpp.o
+[ 32%] Building CXX object src/lib/motion_planning/CMakeFiles/motion_planning.dir/PositionSmoothing.cpp.o
+[ 32%] Building CXX object src/lib/adsb/CMakeFiles/adsb.dir/f3442_standard/DaaF3442.cpp.o
+[ 32%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/can_interface_status.cpp.o
+[ 32%] Linking CXX static library librtl_time_estimator.a
+[ 32%] Built target rtl_time_estimator
+[ 32%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/cellular_status.cpp.o
+[ 32%] Building CXX object src/modules/rover_ackermann/AckermannActControl/CMakeFiles/AckermannActControl.dir/AckermannActControl.cpp.o
+[ 32%] Linking CXX static library libadsb.a
+[ 32%] Building CXX object src/lib/motion_planning/CMakeFiles/motion_planning.dir/VelocitySmoothing.cpp.o
+[ 32%] Built target adsb
+[ 32%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/collision_constraints.cpp.o
+[ 32%] Building CXX object src/lib/pid/CMakeFiles/PID.dir/PID.cpp.o
+[ 32%] Linking CXX static library libAckermannActControl.a
+[ 32%] Linking CXX static library libmotion_planning.a
+[ 32%] Built target AckermannActControl
+[ 32%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/control_allocator_status.cpp.o
+[ 32%] Built target motion_planning
+[ 32%] Linking CXX static library libPID.a
+[ 32%] Building CXX object src/lib/mixer_module/CMakeFiles/mixer_module.dir/actuator_test.cpp.o
+[ 32%] Building CXX object src/lib/drivers/barometer/CMakeFiles/drivers_barometer.dir/PX4Barometer.cpp.o
+[ 32%] Built target PID
+[ 32%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/cpuload.cpp.o
+[ 32%] Building CXX object src/lib/drivers/rangefinder/CMakeFiles/drivers_rangefinder.dir/PX4Rangefinder.cpp.o
+[ 32%] Building CXX object src/lib/mixer_module/CMakeFiles/mixer_module.dir/mixer_module.cpp.o
+[ 32%] Linking CXX static library libdrivers_barometer.a
+[ 32%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/dataman_request.cpp.o
+[ 32%] Built target drivers_barometer
+[ 32%] Linking CXX static library libdrivers_rangefinder.a
+[ 33%] Building CXX object src/lib/timesync/CMakeFiles/timesync.dir/Timesync.cpp.o
+[ 33%] Built target drivers_rangefinder
+[ 33%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/dataman_response.cpp.o
+[ 33%] Built target hysteresis
+[ 33%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/debug_array.cpp.o
+[ 33%] Linking CXX static library libtimesync.a
+[ 33%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/debug_key_value.cpp.o
+[ 33%] Built target timesync
+[ 33%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/debug_value.cpp.o
+[ 33%] Linking CXX static library libmixer_module.a
+[ 33%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/debug_vect.cpp.o
+[ 33%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/device_information.cpp.o
+[ 33%] Built target mixer_module
+[ 37%] Built target zenohpico_static
+[ 37%] Building CXX object src/modules/flight_mode_manager/tasks/FlightTask/CMakeFiles/FlightTask.dir/FlightTask.cpp.o
+[ 37%] Built target SlewRate
+[ 37%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/differential_pressure.cpp.o
+[ 37%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/distance_sensor.cpp.o
+[ 37%] Building CXX object src/lib/sticks/CMakeFiles/Sticks.dir/Sticks.cpp.o
+[ 39%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/distance_sensor_mode_change_request.cpp.o
+[ 39%] Building CXX object src/lib/stick_yaw/CMakeFiles/StickYaw.dir/StickYaw.cpp.o
+[ 39%] Linking CXX static library libFlightTask.a
+[ 39%] Linking CXX static library libSticks.a
+[ 39%] Built target FlightTask
+[ 39%] Building CXX object src/lib/weather_vane/CMakeFiles/WeatherVane.dir/WeatherVane.cpp.o
+[ 39%] Built target Sticks
+[ 39%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/dronecan_node_status.cpp.o
+[ 39%] Building CXX object src/modules/flight_mode_manager/tasks/Failsafe/CMakeFiles/FlightTaskFailsafe.dir/FlightTaskFailsafe.cpp.o
+[ 39%] Linking CXX static library libStickYaw.a
+[ 39%] Built target StickYaw
+[ 39%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/ekf2_timestamps.cpp.o
+[ 39%] Building CXX object src/lib/collision_prevention/CMakeFiles/CollisionPrevention.dir/CollisionPrevention.cpp.o
+[ 39%] Linking CXX static library libWeatherVane.a
+[ 39%] Linking CXX static library libFlightTaskFailsafe.a
+[ 39%] Built target WeatherVane
+[ 39%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/esc_eeprom_read.cpp.o
+[ 39%] Built target FlightTaskFailsafe
+[ 39%] Building CXX object src/modules/flight_mode_manager/tasks/AutoFollowTarget/follow_target_estimator/CMakeFiles/follow_target_estimator.dir/TargetEstimator.cpp.o
+[ 39%] Building CXX object src/lib/system_identification/CMakeFiles/SystemIdentification.dir/system_identification.cpp.o
+[ 39%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/esc_eeprom_write.cpp.o
+[ 39%] Linking CXX static library libSystemIdentification.a
+[ 39%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/esc_report.cpp.o
+[ 39%] Building CXX object src/lib/collision_prevention/CMakeFiles/CollisionPrevention.dir/ObstacleMath.cpp.o
+[ 39%] Built target SystemIdentification
+[ 39%] Linking CXX static library libfollow_target_estimator.a
+[ 39%] Building CXX object src/lib/npfg/CMakeFiles/npfg.dir/DirectionalGuidance.cpp.o
+[ 39%] Built target follow_target_estimator
+[ 39%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/esc_status.cpp.o
+[ 39%] Building CXX object src/lib/tecs/CMakeFiles/tecs.dir/TECS.cpp.o
+[ 39%] Linking CXX static library libCollisionPrevention.a
+[ 39%] Built target CollisionPrevention
+[ 39%] Building CXX object src/lib/npfg/CMakeFiles/npfg.dir/CourseToAirspeedRefMapper.cpp.o
+[ 39%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/estimator_aid_source1d.cpp.o
+[ 39%] Building CXX object src/modules/fw_mode_manager/launchdetection/CMakeFiles/launchdetection.dir/LaunchDetector.cpp.o
+[ 39%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/estimator_aid_source2d.cpp.o
+[ 39%] Building CXX object src/lib/npfg/CMakeFiles/npfg.dir/AirspeedDirectionController.cpp.o
+[ 39%] Linking CXX static library liblaunchdetection.a
+[ 39%] Linking CXX static library libtecs.a
+[ 39%] Built target tecs
+[ 39%] Built target launchdetection
+[ 39%] Building CXX object src/modules/fw_mode_manager/runway_takeoff/CMakeFiles/runway_takeoff.dir/RunwayTakeoff.cpp.o
+[ 39%] Building CXX object src/modules/fw_mode_manager/figure_eight/CMakeFiles/figure_eight.dir/FigureEight.cpp.o
+[ 39%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/estimator_aid_source3d.cpp.o
+[ 39%] Linking CXX static library libnpfg.a
+[ 39%] Built target npfg
+[ 39%] Building CXX object src/lib/fw_performance_model/CMakeFiles/performance_model.dir/PerformanceModel.cpp.o
+[ 39%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/estimator_bias.cpp.o
+[ 39%] Linking CXX static library librunway_takeoff.a
+[ 39%] Built target runway_takeoff
+[ 39%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/estimator_bias3d.cpp.o
+[ 39%] Building CXX object src/lib/rate_control/CMakeFiles/RateControl.dir/rate_control.cpp.o
+[ 39%] Linking CXX static library libfigure_eight.a
+[ 39%] Linking CXX static library libperformance_model.a
+[ 39%] Built target figure_eight
+[ 39%] Built target performance_model
+[ 39%] Building CXX object src/lib/controllib/CMakeFiles/controllib.dir/block/Block.cpp.o
+[ 39%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/estimator_event_flags.cpp.o
+[ 39%] Building CXX object src/lib/ringbuffer/CMakeFiles/ringbuffer.dir/Ringbuffer.cpp.o
+[ 39%] Building CXX object src/lib/rate_control/CMakeFiles/RateControl.dir/gain_compression.cpp.o
+[ 39%] Building CXX object src/lib/controllib/CMakeFiles/controllib.dir/block/BlockParam.cpp.o
+[ 39%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/estimator_fusion_control.cpp.o
+[ 39%] Linking CXX static library libringbuffer.a
+[ 39%] Built target ringbuffer
+[ 39%] Linking CXX static library libRateControl.a
+[ 39%] Building CXX object src/lib/controllib/CMakeFiles/controllib.dir/BlockDerivative.cpp.o
+[ 39%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/estimator_innovations.cpp.o
+[ 39%] Building CXX object src/modules/mc_att_control/AttitudeControl/CMakeFiles/AttitudeControl.dir/AttitudeControl.cpp.o
+[ 39%] Built target RateControl
+[ 39%] Building CXX object src/modules/mc_hover_thrust_estimator/CMakeFiles/zero_order_hover_thrust_ekf.dir/zero_order_hover_thrust_ekf.cpp.o
+[ 39%] Building CXX object src/lib/controllib/CMakeFiles/controllib.dir/BlockHighPass.cpp.o
+[ 39%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/estimator_selector_status.cpp.o
+[ 40%] Linking CXX static library libzero_order_hover_thrust_ekf.a
+[ 40%] Building CXX object src/lib/controllib/CMakeFiles/controllib.dir/BlockIntegral.cpp.o
+[ 40%] Linking CXX static library libAttitudeControl.a
+[ 40%] Built target zero_order_hover_thrust_ekf
+[ 40%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/estimator_sensor_bias.cpp.o
+[ 40%] Built target AttitudeControl
+[ 40%] Building CXX object src/modules/mc_pos_control/GotoControl/CMakeFiles/GotoControl.dir/GotoControl.cpp.o
+[ 40%] Building CXX object src/lib/controllib/CMakeFiles/controllib.dir/BlockIntegralTrap.cpp.o
+[ 40%] Building CXX object src/lib/controllib/CMakeFiles/controllib.dir/BlockLimit.cpp.o
+[ 40%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/estimator_states.cpp.o
+[ 40%] Building CXX object src/lib/controllib/CMakeFiles/controllib.dir/BlockLimitSym.cpp.o
+[ 40%] Building CXX object src/lib/controllib/CMakeFiles/controllib.dir/BlockLowPass.cpp.o
+[ 40%] Linking CXX static library libGotoControl.a
+[ 40%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/estimator_status.cpp.o
+[ 40%] Built target GotoControl
+[ 40%] Building CXX object src/modules/mc_pos_control/PositionControl/CMakeFiles/PositionControl.dir/ControlMath.cpp.o
+[ 40%] Building CXX object src/lib/controllib/CMakeFiles/controllib.dir/BlockLowPass2.cpp.o
+[ 40%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/estimator_status_flags.cpp.o
+[ 40%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/external_gimbal_manager_status.cpp.o
+[ 40%] Linking CXX static library libcontrollib.a
+[ 40%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/failsafe_flags.cpp.o
+[ 40%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/failure_detector_status.cpp.o
+[ 40%] Built target controllib
+[ 41%] Building CXX object src/modules/mc_pos_control/PositionControl/CMakeFiles/PositionControl.dir/PositionControl.cpp.o
+[ 41%] Building CXX object src/modules/mc_pos_control/Takeoff/CMakeFiles/Takeoff.dir/Takeoff.cpp.o
+[ 41%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/failure_injection.cpp.o
+[ 41%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/figure_eight_status.cpp.o
+[ 41%] Linking CXX static library libTakeoff.a
+[ 41%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/fixed_wing_lateral_guidance_status.cpp.o
+[ 41%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/fixed_wing_lateral_status.cpp.o
+[ 41%] Built target Takeoff
+[ 41%] Linking CXX static library libPositionControl.a
+[ 41%] Building CXX object platforms/posix/src/px4/generic/generic/tone_alarm/CMakeFiles/arch_tone_alarm.dir/ToneAlarmInterface.cpp.o
+[ 41%] Built target PositionControl
+[ 41%] Building CXX object src/modules/rover_ackermann/AckermannSpeedControl/CMakeFiles/AckermannSpeedControl.dir/AckermannSpeedControl.cpp.o
+[ 41%] Linking CXX static library libarch_tone_alarm.a
+[ 41%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/fixed_wing_takeoff_status.cpp.o
+[ 41%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/fixed_wing_runway_control.cpp.o
+[ 41%] Built target arch_tone_alarm
+[ 41%] Building CXX object src/modules/rover_ackermann/AckermannPosControl/CMakeFiles/AckermannPosControl.dir/AckermannPosControl.cpp.o
+[ 41%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/flight_phase_estimation.cpp.o
+[ 41%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/follow_target.cpp.o
+[ 41%] Linking CXX static library libAckermannSpeedControl.a
+[ 41%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/follow_target_estimator.cpp.o
+[ 41%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/follow_target_status.cpp.o
+[ 41%] Built target AckermannSpeedControl
+[ 41%] Building CXX object src/modules/rover_ackermann/AckermannDriveModes/AckermannAutoMode/CMakeFiles/AckermannAutoMode.dir/AckermannAutoMode.cpp.o
+[ 41%] Linking CXX static library libAckermannPosControl.a
+[ 43%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/fuel_tank_status.cpp.o
+[ 43%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/gain_compression.cpp.o
+[ 43%] Built target AckermannPosControl
+[ 43%] Building CXX object src/modules/rover_ackermann/AckermannDriveModes/AckermannManualMode/CMakeFiles/AckermannManualMode.dir/AckermannManualMode.cpp.o
+[ 43%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/generator_status.cpp.o
+[ 43%] Building CXX object src/modules/rover_ackermann/AckermannDriveModes/AckermannOffboardMode/CMakeFiles/AckermannOffboardMode.dir/AckermannOffboardMode.cpp.o
+[ 43%] Linking CXX static library libAckermannAutoMode.a
+[ 43%] Built target AckermannAutoMode
+[ 43%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/geofence_result.cpp.o
+[ 43%] Building CXX object src/lib/pure_pursuit/CMakeFiles/pure_pursuit.dir/PurePursuit.cpp.o
+[ 43%] Linking CXX static library libAckermannOffboardMode.a
+[ 43%] Linking CXX static library libAckermannManualMode.a
+[ 43%] Built target AckermannOffboardMode
+[ 43%] Built target AckermannManualMode
+[ 43%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/geofence_status.cpp.o
+[ 43%] Building CXX object src/lib/rover_control/CMakeFiles/rover_control.dir/RoverControl.cpp.o
+[ 43%] Building CXX object src/modules/rover_differential/DifferentialActControl/CMakeFiles/DifferentialActControl.dir/DifferentialActControl.cpp.o
+[ 43%] Linking CXX static library libpure_pursuit.a
+[ 43%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/gimbal_controls.cpp.o
+[ 43%] Built target pure_pursuit
+[ 43%] Building CXX object src/modules/rover_differential/DifferentialRateControl/CMakeFiles/DifferentialRateControl.dir/DifferentialRateControl.cpp.o
+[ 43%] Building CXX object src/lib/rover_control/CMakeFiles/rover_control.dir/RoverControllerWorkItem.cpp.o
+[ 43%] Linking CXX static library libDifferentialActControl.a
+[ 43%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/gimbal_device_attitude_status.cpp.o
+[ 43%] Built target DifferentialActControl
+[ 43%] Building CXX object src/modules/rover_differential/DifferentialAttControl/CMakeFiles/DifferentialAttControl.dir/DifferentialAttControl.cpp.o
+[ 43%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/gimbal_device_information.cpp.o
+[ 43%] Linking CXX static library librover_control.a
+[ 43%] Linking CXX static library libDifferentialRateControl.a
+[ 43%] Built target rover_control
+[ 43%] Built target DifferentialRateControl
+[ 43%] Building CXX object src/modules/rover_differential/DifferentialSpeedControl/CMakeFiles/DifferentialSpeedControl.dir/DifferentialSpeedControl.cpp.o
+[ 43%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/gimbal_device_set_attitude.cpp.o
+[ 43%] Building CXX object src/modules/rover_differential/DifferentialPosControl/CMakeFiles/DifferentialPosControl.dir/DifferentialPosControl.cpp.o
+[ 43%] Linking CXX static library libDifferentialAttControl.a
+[ 43%] Built target DifferentialAttControl
+[ 44%] Building CXX object src/modules/rover_differential/DifferentialDriveModes/DifferentialAutoMode/CMakeFiles/DifferentialAutoMode.dir/DifferentialAutoMode.cpp.o
+[ 44%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/gimbal_manager_information.cpp.o
+[ 44%] Linking CXX static library libDifferentialSpeedControl.a
+[ 44%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/gimbal_manager_set_attitude.cpp.o
+[ 44%] Linking CXX static library libDifferentialPosControl.a
+[ 44%] Linking CXX static library libDifferentialAutoMode.a
+[ 44%] Built target DifferentialSpeedControl
+[ 44%] Built target DifferentialPosControl
+[ 44%] Building CXX object src/modules/rover_differential/DifferentialDriveModes/DifferentialManualMode/CMakeFiles/DifferentialManualMode.dir/DifferentialManualMode.cpp.o
+[ 44%] Built target DifferentialAutoMode
+[ 44%] Building CXX object src/modules/rover_differential/DifferentialDriveModes/DifferentialOffboardMode/CMakeFiles/DifferentialOffboardMode.dir/DifferentialOffboardMode.cpp.o
+[ 44%] Building CXX object src/modules/rover_mecanum/MecanumActControl/CMakeFiles/MecanumActControl.dir/MecanumActControl.cpp.o
+[ 44%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/gimbal_manager_set_manual_control.cpp.o
+[ 44%] Linking CXX static library libDifferentialOffboardMode.a
+[ 44%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/gimbal_manager_set_pitchyaw.cpp.o
+[ 44%] Built target DifferentialOffboardMode
+[ 44%] Linking CXX static library libDifferentialManualMode.a
+[ 44%] Linking CXX static library libMecanumActControl.a
+[ 44%] Building CXX object src/modules/rover_mecanum/MecanumRateControl/CMakeFiles/MecanumRateControl.dir/MecanumRateControl.cpp.o
+[ 44%] Built target DifferentialManualMode
+[ 44%] Built target MecanumActControl
+[ 44%] Building CXX object src/modules/rover_mecanum/MecanumAttControl/CMakeFiles/MecanumAttControl.dir/MecanumAttControl.cpp.o
+[ 44%] Building CXX object src/modules/rover_mecanum/MecanumSpeedControl/CMakeFiles/MecanumSpeedControl.dir/MecanumSpeedControl.cpp.o
+[ 44%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/gimbal_manager_status.cpp.o
+[ 44%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/gpio_config.cpp.o
+[ 44%] Linking CXX static library libMecanumRateControl.a
+[ 44%] Linking CXX static library libMecanumAttControl.a
+[ 44%] Built target MecanumRateControl
+[ 44%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/gpio_in.cpp.o
+[ 44%] Building CXX object src/modules/rover_mecanum/MecanumPosControl/CMakeFiles/MecanumPosControl.dir/MecanumPosControl.cpp.o
+[ 44%] Built target MecanumAttControl
+[ 44%] Building CXX object src/modules/rover_mecanum/MecanumDriveModes/MecanumAutoMode/CMakeFiles/MecanumAutoMode.dir/MecanumAutoMode.cpp.o
+[ 44%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/gpio_out.cpp.o
+[ 44%] Linking CXX static library libMecanumSpeedControl.a
+[ 44%] Built target MecanumSpeedControl
+[ 44%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/gpio_request.cpp.o
+[ 44%] Building CXX object src/modules/rover_mecanum/MecanumDriveModes/MecanumManualMode/CMakeFiles/MecanumManualMode.dir/MecanumManualMode.cpp.o
+[ 44%] Linking CXX static library libMecanumAutoMode.a
+[ 44%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/gps_dump.cpp.o
+[ 44%] Linking CXX static library libMecanumPosControl.a
+[ 44%] Built target MecanumAutoMode
+[ 44%] Built target MecanumPosControl
+[ 44%] Building CXX object src/modules/rover_mecanum/MecanumDriveModes/MecanumOffboardMode/CMakeFiles/MecanumOffboardMode.dir/MecanumOffboardMode.cpp.o
+[ 44%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/gripper.cpp.o
+[ 44%] Building CXX object src/modules/sensors/vehicle_acceleration/CMakeFiles/vehicle_acceleration.dir/VehicleAcceleration.cpp.o
+[ 44%] Linking CXX static library libMecanumManualMode.a
+[ 44%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/health_report.cpp.o
+[ 44%] Built target MecanumManualMode
+[ 44%] Linking CXX static library libMecanumOffboardMode.a
+[ 44%] Building CXX object src/modules/sensors/vehicle_imu/CMakeFiles/vehicle_imu.dir/VehicleIMU.cpp.o
+[ 44%] Built target MecanumOffboardMode
+[ 44%] Building CXX object src/modules/sensors/vehicle_air_data/CMakeFiles/vehicle_air_data.dir/VehicleAirData.cpp.o
+[ 44%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/heater_status.cpp.o
+[ 44%] Linking CXX static library libvehicle_acceleration.a
+[ 44%] Built target vehicle_acceleration
+[ 44%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/hover_thrust_estimate.cpp.o
+[ 44%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/input_rc.cpp.o
+[ 44%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/internal_combustion_engine_control.cpp.o
+[ 44%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/internal_combustion_engine_status.cpp.o
+[ 44%] Linking CXX static library libvehicle_air_data.a
+[ 44%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/iridiumsbd_status.cpp.o
+[ 44%] Built target vehicle_air_data
+[ 44%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/irlock_report.cpp.o
+[ 44%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/landing_gear.cpp.o
+[ 45%] Linking CXX static library libvehicle_imu.a
+[ 45%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/landing_gear_wheel.cpp.o
+[ 45%] Built target vehicle_imu
+[ 45%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/landing_target_innovations.cpp.o
+[ 45%] Building CXX object src/lib/motor_failure_detector/CMakeFiles/MotorFailureDetector.dir/MotorFailureDetector.cpp.o
+[ 45%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/landing_target_pose.cpp.o
+[ 45%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/launch_detection_status.cpp.o
+[ 45%] Building CXX object src/lib/rc/CMakeFiles/rc.dir/crsf.cpp.o
+[ 45%] Linking CXX static library libMotorFailureDetector.a
+[ 45%] Built target message_display
+[ 45%] Built target MotorFailureDetector
+[ 45%] Building CXX object src/modules/commander/Arming/ArmAuthorization/CMakeFiles/ArmAuthorization.dir/ArmAuthorization.cpp.o
+[ 45%] Building CXX object src/modules/commander/failsafe/CMakeFiles/failsafe.dir/failsafe.cpp.o
+[ 45%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/led_control.cpp.o
+[ 45%] Building CXX object src/lib/rc/CMakeFiles/rc.dir/ghst.cpp.o
+[ 45%] Linking CXX static library libArmAuthorization.a
+[ 45%] Built target ArmAuthorization
+[ 47%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/log_message.cpp.o
+[ 47%] Building CXX object src/modules/commander/failure_detector/CMakeFiles/failure_detector.dir/FailureDetector.cpp.o
+[ 48%] Building CXX object src/lib/rc/CMakeFiles/rc.dir/st24.cpp.o
+[ 48%] Building CXX object src/modules/commander/failsafe/CMakeFiles/failsafe.dir/framework.cpp.o
+[ 48%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/logger_status.cpp.o
+[ 48%] Building CXX object src/lib/rc/CMakeFiles/rc.dir/sumd.cpp.o
+[ 48%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/mag_worker_data.cpp.o
+[ 48%] Building CXX object src/lib/rc/CMakeFiles/rc.dir/sbus.cpp.o
+[ 48%] Linking CXX static library libfailure_detector.a
+[ 48%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/magnetometer_bias_estimate.cpp.o
+[ 48%] Linking CXX static library libfailsafe.a
+[ 48%] Built target failure_detector
+[ 48%] Built target failsafe
+[ 48%] Building CXX object src/lib/rc/CMakeFiles/rc.dir/dsm.cpp.o
+[ 48%] Building CXX object src/modules/commander/MulticopterThrowLaunch/CMakeFiles/MulticopterThrowLaunch.dir/MulticopterThrowLaunch.cpp.o
+[ 48%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/manual_control_switches.cpp.o
+[ 48%] Building CXX object src/modules/commander/HealthAndArmingChecks/CMakeFiles/health_and_arming_checks.dir/Common.cpp.o
+[ 48%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/mavlink_log.cpp.o
+[ 48%] Building CXX object src/lib/rc/CMakeFiles/rc.dir/common_rc.cpp.o
+[ 48%] Linking CXX static library libMulticopterThrowLaunch.a
+[ 48%] Linking CXX static library librc.a
+[ 48%] Built target MulticopterThrowLaunch
+[ 48%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/mavlink_tunnel.cpp.o
+[ 48%] Building CXX object src/modules/commander/HealthAndArmingChecks/CMakeFiles/health_and_arming_checks.dir/HealthAndArmingChecks.cpp.o
+[ 48%] Building CXX object src/lib/control_allocation/actuator_effectiveness/CMakeFiles/ActuatorEffectiveness.dir/ActuatorEffectiveness.cpp.o
+[ 48%] Built target rc
+[ 48%] Building CXX object src/lib/control_allocation/control_allocation/CMakeFiles/ControlAllocation.dir/ControlAllocation.cpp.o
+[ 48%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/message_format_request.cpp.o
+[ 48%] Linking CXX static library libActuatorEffectiveness.a
+[ 48%] Built target ActuatorEffectiveness
+[ 48%] Building CXX object src/modules/commander/HealthAndArmingChecks/CMakeFiles/health_and_arming_checks.dir/checks/accelerometerCheck.cpp.o
+[ 48%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/message_format_response.cpp.o
+[ 48%] Building CXX object src/lib/control_allocation/control_allocation/CMakeFiles/ControlAllocation.dir/ControlAllocationPseudoInverse.cpp.o
+[ 48%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/mission.cpp.o
+[ 48%] Building CXX object src/modules/commander/HealthAndArmingChecks/CMakeFiles/health_and_arming_checks.dir/checks/airspeedCheck.cpp.o
+[ 48%] Building CXX object src/modules/commander/HealthAndArmingChecks/CMakeFiles/health_and_arming_checks.dir/checks/armPermissionCheck.cpp.o
+[ 48%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/mission_result.cpp.o
+[ 48%] Building CXX object src/lib/control_allocation/control_allocation/CMakeFiles/ControlAllocation.dir/ControlAllocationSequentialDesaturation.cpp.o
+[ 48%] Building CXX object src/modules/commander/HealthAndArmingChecks/CMakeFiles/health_and_arming_checks.dir/checks/baroCheck.cpp.o
+[ 48%] Building CXX object src/lib/tunes/CMakeFiles/tunes.dir/tunes.cpp.o
+[ 48%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/mount_orientation.cpp.o
+[ 48%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/navigator_mission_item.cpp.o
+[ 48%] Building CXX object src/modules/commander/HealthAndArmingChecks/CMakeFiles/health_and_arming_checks.dir/checks/batteryCheck.cpp.o
+[ 48%] Linking CXX static library libControlAllocation.a
+[ 48%] Linking CXX static library libtunes.a
+[ 48%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/navigator_status.cpp.o
+[ 48%] Built target ControlAllocation
+[ 48%] Building CXX object src/lib/drivers/accelerometer/CMakeFiles/drivers_accelerometer.dir/PX4Accelerometer.cpp.o
+[ 48%] Built target tunes
+[ 48%] Building CXX object src/modules/commander/HealthAndArmingChecks/CMakeFiles/health_and_arming_checks.dir/checks/companionComputerCheck.cpp.o
+[ 48%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/neural_control.cpp.o
+[ 48%] Building CXX object src/modules/commander/HealthAndArmingChecks/CMakeFiles/health_and_arming_checks.dir/checks/cpuResourceCheck.cpp.o
+[ 48%] Building CXX object src/modules/commander/HealthAndArmingChecks/CMakeFiles/health_and_arming_checks.dir/checks/distanceSensorChecks.cpp.o
+[ 48%] Linking CXX static library libdrivers_accelerometer.a
+[ 48%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/nfs_up.cpp.o
+[ 48%] Built target drivers_accelerometer
+[ 48%] Building CXX object src/modules/commander/HealthAndArmingChecks/CMakeFiles/health_and_arming_checks.dir/checks/opticalFlowCheck.cpp.o
+[ 48%] Building CXX object src/lib/drivers/gyroscope/CMakeFiles/drivers_gyroscope.dir/PX4Gyroscope.cpp.o
+[ 48%] Building CXX object src/modules/commander/HealthAndArmingChecks/CMakeFiles/health_and_arming_checks.dir/checks/escCheck.cpp.o
+[ 48%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/normalized_unsigned_setpoint.cpp.o
+[ 48%] Building CXX object src/modules/commander/HealthAndArmingChecks/CMakeFiles/health_and_arming_checks.dir/checks/estimatorCheck.cpp.o
+[ 48%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/obstacle_distance.cpp.o
+[ 48%] Linking CXX static library libdrivers_gyroscope.a
+[ 48%] Built target drivers_gyroscope
+[ 48%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/offboard_control_mode.cpp.o
+[ 48%] Building CXX object src/lib/drivers/magnetometer/CMakeFiles/drivers_magnetometer.dir/PX4Magnetometer.cpp.o
+[ 48%] Building CXX object src/modules/commander/HealthAndArmingChecks/CMakeFiles/health_and_arming_checks.dir/checks/failureDetectorCheck.cpp.o
+[ 48%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/onboard_computer_status.cpp.o
+[ 48%] Linking CXX static library libdrivers_magnetometer.a
+[ 48%] Building CXX object src/modules/commander/HealthAndArmingChecks/CMakeFiles/health_and_arming_checks.dir/checks/flightTimeCheck.cpp.o
+[ 48%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/open_drone_id_arm_status.cpp.o
+[ 48%] Built target drivers_magnetometer
+[ 48%] Building CXX object src/modules/commander/HealthAndArmingChecks/CMakeFiles/health_and_arming_checks.dir/checks/geofenceCheck.cpp.o
+[ 48%] Building CXX object src/lib/airspeed/CMakeFiles/airspeed.dir/airspeed.cpp.o
+[ 48%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/open_drone_id_basic_id.cpp.o
+[ 48%] Building CXX object src/modules/commander/HealthAndArmingChecks/CMakeFiles/health_and_arming_checks.dir/checks/gnssRedundancyCheck.cpp.o
+[ 48%] Linking CXX static library libairspeed.a
+[ 48%] Built target airspeed
+[ 48%] Building CXX object src/modules/commander/HealthAndArmingChecks/CMakeFiles/health_and_arming_checks.dir/checks/gyroCheck.cpp.o
+[ 48%] Building CXX object src/modules/sensors/vehicle_angular_velocity/CMakeFiles/vehicle_angular_velocity.dir/VehicleAngularVelocity.cpp.o
+[ 48%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/open_drone_id_operator_id.cpp.o
+[ 48%] Building CXX object src/modules/commander/HealthAndArmingChecks/CMakeFiles/health_and_arming_checks.dir/checks/homePositionCheck.cpp.o
+[ 48%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/open_drone_id_self_id.cpp.o
+[ 48%] Building CXX object src/modules/sensors/vehicle_gps_position/CMakeFiles/vehicle_gps_position.dir/VehicleGPSPosition.cpp.o
+[ 48%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/open_drone_id_system.cpp.o
+[ 48%] Building CXX object src/modules/commander/HealthAndArmingChecks/CMakeFiles/health_and_arming_checks.dir/checks/imuConsistencyCheck.cpp.o
+[ 48%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/orb_test.cpp.o
+[ 50%] Building CXX object src/modules/commander/HealthAndArmingChecks/CMakeFiles/health_and_arming_checks.dir/checks/loggerCheck.cpp.o
+[ 50%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/orb_test_large.cpp.o
+[ 50%] Building CXX object src/modules/commander/HealthAndArmingChecks/CMakeFiles/health_and_arming_checks.dir/checks/magnetometerCheck.cpp.o
+[ 50%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/orb_test_medium.cpp.o
+[ 50%] Building CXX object src/modules/sensors/vehicle_gps_position/CMakeFiles/vehicle_gps_position.dir/GnssSelector.cpp.o
+[ 50%] Linking CXX static library libvehicle_angular_velocity.a
+[ 50%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/orbit_status.cpp.o
+[ 50%] Built target vehicle_angular_velocity
+[ 50%] Building CXX object src/modules/commander/HealthAndArmingChecks/CMakeFiles/health_and_arming_checks.dir/checks/manualControlCheck.cpp.o
+[ 50%] Building CXX object src/modules/sensors/vehicle_gps_position/CMakeFiles/vehicle_gps_position.dir/PpsTimeSync.cpp.o
+[ 50%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/parameter_reset_request.cpp.o
+[ 50%] Building CXX object src/modules/sensors/vehicle_magnetometer/CMakeFiles/vehicle_magnetometer.dir/VehicleMagnetometer.cpp.o
+[ 50%] Building CXX object src/modules/commander/HealthAndArmingChecks/CMakeFiles/health_and_arming_checks.dir/checks/missionCheck.cpp.o
+[ 50%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/parameter_set_used_request.cpp.o
+[ 50%] Linking CXX static library libvehicle_gps_position.a
+[ 50%] Built target vehicle_gps_position
+[ 50%] Building CXX object src/modules/navigator/RTLPlanner/CMakeFiles/geofence_avoidance_planner.dir/geofence_avoidance_planner.cpp.o
+[ 50%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/parameter_set_value_request.cpp.o
+[ 50%] Building CXX object src/modules/commander/HealthAndArmingChecks/CMakeFiles/health_and_arming_checks.dir/checks/modeCheck.cpp.o
+[ 50%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/parameter_set_value_response.cpp.o
+[ 50%] Building CXX object src/modules/commander/HealthAndArmingChecks/CMakeFiles/health_and_arming_checks.dir/checks/rallyPointCheck.cpp.o
+[ 50%] Linking CXX static library libgeofence_avoidance_planner.a
+[ 51%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/parameter_update.cpp.o
+[ 51%] Built target geofence_avoidance_planner
+[ 51%] Linking CXX static library libvehicle_magnetometer.a
+[ 51%] Building CXX object src/modules/commander/HealthAndArmingChecks/CMakeFiles/health_and_arming_checks.dir/checks/navigatorCheck.cpp.o
+[ 51%] Building CXX object src/modules/navigator/DetectAndAvoid/CMakeFiles/detect_and_avoid.dir/ConflictNotifier.cpp.o
+[ 51%] Built target vehicle_magnetometer
+[ 51%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/ping.cpp.o
+[ 51%] Building CXX object src/modules/rover_ackermann/AckermannRateControl/CMakeFiles/AckermannRateControl.dir/AckermannRateControl.cpp.o
+[ 51%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/position_controller_landing_status.cpp.o
+[ 51%] Building CXX object src/modules/commander/HealthAndArmingChecks/CMakeFiles/health_and_arming_checks.dir/checks/offboardCheck.cpp.o
+[ 51%] Building CXX object src/modules/navigator/DetectAndAvoid/CMakeFiles/detect_and_avoid.dir/detect_and_avoid.cpp.o
+[ 51%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/position_controller_status.cpp.o
+[ 51%] Linking CXX static library libAckermannRateControl.a
+[ 51%] Building CXX object src/modules/commander/HealthAndArmingChecks/CMakeFiles/health_and_arming_checks.dir/checks/openDroneIDCheck.cpp.o
+[ 51%] Built target AckermannRateControl
+[ 51%] Building CXX object src/modules/rover_ackermann/AckermannAttControl/CMakeFiles/AckermannAttControl.dir/AckermannAttControl.cpp.o
+[ 51%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/position_setpoint.cpp.o
+[ 51%] Building CXX object src/modules/commander/HealthAndArmingChecks/CMakeFiles/health_and_arming_checks.dir/checks/parachuteCheck.cpp.o
+[ 51%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/position_setpoint_triplet.cpp.o
+[ 51%] Linking CXX static library libAckermannAttControl.a
+[ 51%] Building CXX object src/modules/commander/HealthAndArmingChecks/CMakeFiles/health_and_arming_checks.dir/checks/powerCheck.cpp.o
+[ 51%] Building CXX object src/modules/navigator/DetectAndAvoid/CMakeFiles/detect_and_avoid.dir/detect_and_avoid_fake_traffic.cpp.o
+[ 51%] Built target AckermannAttControl
+[ 51%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/power_button_state.cpp.o
+[ 51%] Building CXX object src/modules/flight_mode_manager/tasks/Utility/CMakeFiles/FlightTaskUtility.dir/StickAccelerationXY.cpp.o
+[ 51%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/power_monitor.cpp.o
+[ 51%] Building CXX object src/modules/commander/HealthAndArmingChecks/CMakeFiles/health_and_arming_checks.dir/checks/rcAndDataLinkCheck.cpp.o
+[ 51%] Linking CXX static library libdetect_and_avoid.a
+[ 51%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/pps_capture.cpp.o
+[ 51%] Built target detect_and_avoid
+[ 51%] Built target variable_length_ringbuffer
+[ 51%] Building CXX object src/modules/commander/HealthAndArmingChecks/CMakeFiles/health_and_arming_checks.dir/checks/rcCalibrationCheck.cpp.o
+[ 51%] Building CXX object src/modules/flight_mode_manager/tasks/Utility/CMakeFiles/FlightTaskUtility.dir/StickTiltXY.cpp.o
+[ 51%] Building CXX object src/modules/control_allocator/VehicleActuatorEffectiveness/CMakeFiles/VehicleActuatorEffectiveness.dir/ActuatorEffectivenessUUV.cpp.o
+[ 51%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/pure_pursuit_status.cpp.o
+[ 51%] Building CXX object src/modules/flight_mode_manager/tasks/Utility/CMakeFiles/FlightTaskUtility.dir/Gimbal.cpp.o
+[ 51%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/pwm_input.cpp.o
+[ 51%] Building CXX object src/modules/commander/HealthAndArmingChecks/CMakeFiles/health_and_arming_checks.dir/checks/sdcardCheck.cpp.o
+[ 51%] Building CXX object src/modules/control_allocator/VehicleActuatorEffectiveness/CMakeFiles/VehicleActuatorEffectiveness.dir/ActuatorEffectivenessControlSurfaces.cpp.o
+[ 51%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/px4io_status.cpp.o
+[ 51%] Building CXX object src/modules/commander/HealthAndArmingChecks/CMakeFiles/health_and_arming_checks.dir/checks/systemCheck.cpp.o
+[ 51%] Linking CXX static library libFlightTaskUtility.a
+[ 51%] Building CXX object src/modules/control_allocator/VehicleActuatorEffectiveness/CMakeFiles/VehicleActuatorEffectiveness.dir/ActuatorEffectivenessCustom.cpp.o
+[ 51%] Built target FlightTaskUtility
+[ 51%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/qshell_req.cpp.o
+[ 51%] Building CXX object src/modules/sensors/vehicle_airspeed/CMakeFiles/vehicle_airspeed.dir/VehicleAirspeed.cpp.o
+[ 51%] Building CXX object src/modules/commander/HealthAndArmingChecks/CMakeFiles/health_and_arming_checks.dir/checks/trafficAvoidanceCheck.cpp.o
+[ 51%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/qshell_retval.cpp.o
+[ 51%] Building CXX object src/modules/control_allocator/VehicleActuatorEffectiveness/CMakeFiles/VehicleActuatorEffectiveness.dir/ActuatorEffectivenessFixedWing.cpp.o
+[ 51%] Building CXX object src/modules/commander/HealthAndArmingChecks/CMakeFiles/health_and_arming_checks.dir/checks/vtolCheck.cpp.o
+[ 51%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/radio_status.cpp.o
+[ 51%] Linking CXX static library libvehicle_airspeed.a
+[ 51%] Building CXX object src/modules/control_allocator/VehicleActuatorEffectiveness/CMakeFiles/VehicleActuatorEffectiveness.dir/ActuatorEffectivenessHelicopter.cpp.o
+[ 51%] Built target vehicle_airspeed
+[ 51%] Building CXX object src/modules/commander/HealthAndArmingChecks/CMakeFiles/health_and_arming_checks.dir/checks/windCheck.cpp.o
+[ 51%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/ranging_beacon.cpp.o
+[ 51%] Building CXX object src/modules/flight_mode_manager/tasks/Auto/CMakeFiles/FlightTaskAuto.dir/FlightTaskAuto.cpp.o
+[ 51%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/rate_ctrl_status.cpp.o
+[ 51%] Building CXX object src/modules/commander/HealthAndArmingChecks/CMakeFiles/health_and_arming_checks.dir/checks/externalChecks.cpp.o
+[ 51%] Building CXX object src/modules/control_allocator/VehicleActuatorEffectiveness/CMakeFiles/VehicleActuatorEffectiveness.dir/ActuatorEffectivenessHelicopterCoaxial.cpp.o
+[ 51%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/rc_channels.cpp.o
+[ 51%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/rc_parameter_map.cpp.o
+[ 51%] Building CXX object src/modules/control_allocator/VehicleActuatorEffectiveness/CMakeFiles/VehicleActuatorEffectiveness.dir/ActuatorEffectivenessMCTilt.cpp.o
+[ 51%] Building CXX object src/modules/commander/HealthAndArmingChecks/CMakeFiles/health_and_arming_checks.dir/checks/daaCheck.cpp.o
+[ 51%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/rpm.cpp.o
+[ 51%] Linking CXX static library libFlightTaskAuto.a
+[ 51%] Built target FlightTaskAuto
+[ 51%] Linking CXX static library libhealth_and_arming_checks.a
+[ 51%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/rtcm_data.cpp.o
+[ 51%] Building CXX object src/modules/control_allocator/VehicleActuatorEffectiveness/CMakeFiles/VehicleActuatorEffectiveness.dir/ActuatorEffectivenessMultirotor.cpp.o
+[ 51%] Building CXX object src/modules/flight_mode_manager/tasks/Descend/CMakeFiles/FlightTaskDescend.dir/FlightTaskDescend.cpp.o
+[ 51%] Built target health_and_arming_checks
+[ 51%] Building CXX object src/modules/flight_mode_manager/tasks/ManualAltitude/CMakeFiles/FlightTaskManualAltitude.dir/FlightTaskManualAltitude.cpp.o
+[ 51%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/rtl_status.cpp.o
+[ 51%] Building CXX object src/modules/control_allocator/VehicleActuatorEffectiveness/CMakeFiles/VehicleActuatorEffectiveness.dir/ActuatorEffectivenessTilts.cpp.o
+[ 51%] Linking CXX static library libFlightTaskDescend.a
+[ 51%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/rtl_time_estimate.cpp.o
+[ 51%] Built target FlightTaskDescend
+[ 51%] Linking CXX static library libFlightTaskManualAltitude.a
+[ 51%] Building CXX object src/modules/flight_mode_manager/tasks/Transition/CMakeFiles/FlightTaskTransition.dir/FlightTaskTransition.cpp.o
+[ 51%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/satellite_info.cpp.o
+[ 51%] Building CXX object src/modules/control_allocator/VehicleActuatorEffectiveness/CMakeFiles/VehicleActuatorEffectiveness.dir/ActuatorEffectivenessRotors.cpp.o
+[ 51%] Built target FlightTaskManualAltitude
+[ 51%] Building CXX object src/modules/flight_mode_manager/tasks/AutoFollowTarget/CMakeFiles/FlightTaskAutoFollowTarget.dir/FlightTaskAutoFollowTarget.cpp.o
+[ 51%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/sensor_accel.cpp.o
+[ 51%] Linking CXX static library libFlightTaskTransition.a
+[ 51%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/sensor_accel_fifo.cpp.o
+[ 51%] Built target FlightTaskTransition
+[ 51%] Building CXX object src/modules/flight_mode_manager/tasks/ManualAltitudeSmoothVel/CMakeFiles/FlightTaskManualAltitudeSmoothVel.dir/FlightTaskManualAltitudeSmoothVel.cpp.o
+[ 51%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/sensor_airflow.cpp.o
+[ 51%] Building CXX object src/modules/control_allocator/VehicleActuatorEffectiveness/CMakeFiles/VehicleActuatorEffectiveness.dir/ActuatorEffectivenessSpacecraft.cpp.o
+[ 51%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/sensor_baro.cpp.o
+[ 51%] Linking CXX static library libFlightTaskManualAltitudeSmoothVel.a
+[ 51%] Building CXX object src/modules/control_allocator/VehicleActuatorEffectiveness/CMakeFiles/VehicleActuatorEffectiveness.dir/ActuatorEffectivenessStandardVTOL.cpp.o
+[ 51%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/sensor_combined.cpp.o
+[ 51%] Built target FlightTaskManualAltitudeSmoothVel
+[ 51%] Building CXX object src/modules/flight_mode_manager/tasks/ManualPosition/CMakeFiles/FlightTaskManualPosition.dir/FlightTaskManualPosition.cpp.o
+[ 51%] Linking CXX static library libFlightTaskAutoFollowTarget.a
+[ 51%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/sensor_correction.cpp.o
+[ 51%] Built target FlightTaskAutoFollowTarget
+[ 51%] Building CXX object src/modules/flight_mode_manager/tasks/AltitudeCruise/CMakeFiles/FlightTaskAltitudeCruise.dir/FlightTaskAltitudeCruise.cpp.o
+[ 51%] Building CXX object src/modules/control_allocator/VehicleActuatorEffectiveness/CMakeFiles/VehicleActuatorEffectiveness.dir/ActuatorEffectivenessTiltrotorVTOL.cpp.o
+[ 51%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/sensor_gnss.cpp.o
+[ 51%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/sensor_gnss_relative.cpp.o
+[ 52%] Linking CXX static library libFlightTaskManualPosition.a
+[ 52%] Built target FlightTaskManualPosition
+[ 52%] Linking CXX static library libFlightTaskAltitudeCruise.a
+[ 52%] Building CXX object src/modules/flight_mode_manager/tasks/Orbit/CMakeFiles/FlightTaskOrbit.dir/FlightTaskOrbit.cpp.o
+[ 52%] Built target FlightTaskAltitudeCruise
+[ 52%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/sensor_gnss_rf.cpp.o
+[ 52%] Building CXX object src/modules/control_allocator/VehicleActuatorEffectiveness/CMakeFiles/VehicleActuatorEffectiveness.dir/ActuatorEffectivenessTailsitterVTOL.cpp.o
+[ 52%] Building CXX object src/modules/control_allocator/VehicleActuatorEffectiveness/CMakeFiles/VehicleActuatorEffectiveness.dir/RpmControl.cpp.o
+[ 52%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/sensor_gnss_status.cpp.o
+[ 52%] Linking CXX static library libVehicleActuatorEffectiveness.a
+[ 52%] Building CXX object src/modules/flight_mode_manager/tasks/ManualAcceleration/CMakeFiles/FlightTaskManualAcceleration.dir/FlightTaskManualAcceleration.cpp.o
+[ 54%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/sensor_gyro.cpp.o
+[ 54%] Built target VehicleActuatorEffectiveness
+[ 54%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/sensor_gyro_fft.cpp.o
+[ 54%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/sensor_gyro_fifo.cpp.o
+[ 54%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/sensor_hygrometer.cpp.o
+[ 54%] Linking CXX static library libFlightTaskManualAcceleration.a
+[ 54%] Linking CXX static library libFlightTaskOrbit.a
+[ 54%] Built target FlightTaskManualAcceleration
+[ 54%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/sensor_mag.cpp.o
+[ 54%] Built target FlightTaskOrbit
+[ 54%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/sensor_optical_flow.cpp.o
+[ 54%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/sensor_preflight_mag.cpp.o
+[ 54%] Building CXX object src/modules/flight_mode_manager/tasks/ManualAccelerationSlow/CMakeFiles/FlightTaskManualAccelerationSlow.dir/FlightTaskManualAccelerationSlow.cpp.o
+[ 54%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/sensor_selection.cpp.o
+[ 54%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/sensor_temp.cpp.o
+[ 54%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/sensor_uwb.cpp.o
+[ 54%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/sensors_status.cpp.o
+[ 54%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/sensors_status_gnss.cpp.o
+[ 54%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/sensors_status_imu.cpp.o
+[ 54%] Linking CXX static library libFlightTaskManualAccelerationSlow.a
+[ 54%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/surface_vehicle_attitude_setpoint.cpp.o
+[ 54%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/surface_vehicle_attitude_status.cpp.o
+[ 54%] Built target FlightTaskManualAccelerationSlow
+[ 54%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/surface_vehicle_course_setpoint.cpp.o
+[ 54%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/surface_vehicle_position_setpoint.cpp.o
+[ 54%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/surface_vehicle_rate_setpoint.cpp.o
+[ 54%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/surface_vehicle_rate_status.cpp.o
+[ 54%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/surface_vehicle_speed_setpoint.cpp.o
+[ 54%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/surface_vehicle_speed_status.cpp.o
+[ 54%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/surface_vehicle_steering_setpoint.cpp.o
+[ 54%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/surface_vehicle_thrust_setpoint.cpp.o
+[ 54%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/system_power.cpp.o
+[ 54%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/takeoff_status.cpp.o
+[ 54%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/task_stack_info.cpp.o
+[ 54%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/tecs_status.cpp.o
+[ 54%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/telemetry_status.cpp.o
+[ 54%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/tiltrotor_extra_controls.cpp.o
+[ 54%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/timesync_status.cpp.o
+[ 54%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/trajectory_setpoint6dof.cpp.o
+[ 54%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/transponder_report.cpp.o
+[ 54%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/tune_control.cpp.o
+[ 55%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/uavcan_firmware_update.cpp.o
+[ 55%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/uavcan_parameter_request.cpp.o
+[ 55%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/uavcan_parameter_value.cpp.o
+[ 55%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/ulog_stream.cpp.o
+[ 55%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/ulog_stream_ack.cpp.o
+[ 55%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/vehicle_acceleration.cpp.o
+[ 55%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/vehicle_air_data.cpp.o
+[ 55%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/vehicle_constraints.cpp.o
+[ 55%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/vehicle_control_mode.cpp.o
+[ 55%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/vehicle_gnss.cpp.o
+[ 55%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/vehicle_gnss_heading.cpp.o
+[ 55%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/vehicle_imu.cpp.o
+[ 55%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/vehicle_imu_status.cpp.o
+[ 55%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/vehicle_local_position_setpoint.cpp.o
+[ 55%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/vehicle_magnetometer.cpp.o
+[ 55%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/vehicle_optical_flow.cpp.o
+[ 55%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/vehicle_optical_flow_vel.cpp.o
+[ 55%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/vehicle_thrust_setpoint.cpp.o
+[ 55%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/vehicle_roi.cpp.o
+[ 55%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/vehicle_torque_setpoint.cpp.o
+[ 55%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/velocity_limits.cpp.o
+[ 55%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/vtx.cpp.o
+[ 55%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/wheel_encoders.cpp.o
+[ 55%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/yaw_estimator_status.cpp.o
+[ 55%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/actuator_motors.cpp.o
+[ 55%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/actuator_servos.cpp.o
+[ 55%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/airspeed_validated.cpp.o
+[ 55%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/arming_check_reply.cpp.o
+[ 55%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/arming_check_request.cpp.o
+[ 55%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/aux_global_position.cpp.o
+[ 55%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/battery_status.cpp.o
+[ 55%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/config_overrides.cpp.o
+[ 55%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/event.cpp.o
+[ 56%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/fixed_wing_lateral_setpoint.cpp.o
+[ 56%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/fixed_wing_longitudinal_setpoint.cpp.o
+[ 56%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/goto_setpoint.cpp.o
+[ 56%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/home_position.cpp.o
+[ 56%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/lateral_control_configuration.cpp.o
+[ 56%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/longitudinal_control_configuration.cpp.o
+[ 56%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/manual_control_setpoint.cpp.o
+[ 56%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/mode_completed.cpp.o
+[ 56%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/raptor_input.cpp.o
+[ 56%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/raptor_status.cpp.o
+[ 56%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/register_ext_component_reply.cpp.o
+[ 56%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/register_ext_component_request.cpp.o
+[ 56%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/setpoint_config.cpp.o
+[ 56%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/setpoint_config_reply.cpp.o
+[ 56%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/trajectory_setpoint.cpp.o
+[ 56%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/unregister_ext_component.cpp.o
+[ 56%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/vehicle_angular_velocity.cpp.o
+[ 56%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/vehicle_attitude.cpp.o
+[ 56%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/vehicle_attitude_setpoint.cpp.o
+[ 56%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/vehicle_command.cpp.o
+[ 56%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/vehicle_command_ack.cpp.o
+[ 56%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/vehicle_global_position.cpp.o
+[ 56%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/vehicle_land_detected.cpp.o
+[ 56%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/vehicle_local_position.cpp.o
+[ 56%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/vehicle_rates_setpoint.cpp.o
+[ 56%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/vehicle_odometry.cpp.o
+[ 56%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/vehicle_status.cpp.o
+[ 56%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/vtol_vehicle_status.cpp.o
+[ 56%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/detect_and_avoid.cpp.o
+[ 56%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/wind.cpp.o
+[ 56%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/detect_and_avoid_most_urgent.cpp.o
+[ 56%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/target_gnss.cpp.o
+[ 56%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/vte_input.cpp.o
+[ 56%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/vte_position.cpp.o
+[ 58%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/vte_aid_source1d.cpp.o
+[ 58%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/vte_orientation.cpp.o
+[ 58%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/vte_bias_init_status.cpp.o
+[ 58%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/vte_aid_source3d.cpp.o
+[ 58%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/fiducial_marker_pos_report.cpp.o
+[ 58%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/fiducial_marker_yaw_report.cpp.o
+[ 58%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/prec_land_status.cpp.o
+[ 58%] Building CXX object msg/CMakeFiles/uorb_msgs.dir/topics_sources/prec_takeoff_status.cpp.o
+[ 58%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/ActionRequest.c.o
+[ 58%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/ActuatorArmed.c.o
+[ 58%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/ActuatorControlsStatus.c.o
+[ 58%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/ActuatorOutputs.c.o
+[ 58%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/ActuatorServosTrim.c.o
+[ 58%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/ActuatorTest.c.o
+[ 58%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/AdcReport.c.o
+[ 58%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/Airspeed.c.o
+[ 58%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/AirspeedWind.c.o
+[ 58%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/AutotuneAttitudeControlStatus.c.o
+[ 58%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/BatteryInfo.c.o
+[ 58%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/ButtonEvent.c.o
+[ 58%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/CameraCapture.c.o
+[ 58%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/CameraStatus.c.o
+[ 58%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/CameraTrigger.c.o
+[ 58%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/CanInterfaceStatus.c.o
+[ 58%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/CellularStatus.c.o
+[ 58%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/CollisionConstraints.c.o
+[ 58%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/ControlAllocatorStatus.c.o
+[ 58%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/Cpuload.c.o
+[ 58%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/DatamanRequest.c.o
+[ 58%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/DatamanResponse.c.o
+[ 59%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/DebugKeyValue.c.o
+[ 59%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/DebugArray.c.o
+[ 59%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/DebugValue.c.o
+[ 59%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/DebugVect.c.o
+[ 59%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/DeviceInformation.c.o
+[ 59%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/DifferentialPressure.c.o
+[ 59%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/DistanceSensor.c.o
+[ 59%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/DronecanNodeStatus.c.o
+[ 59%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/DistanceSensorModeChangeRequest.c.o
+[ 59%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/Ekf2Timestamps.c.o
+[ 59%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/EscEepromRead.c.o
+[ 59%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/EscEepromWrite.c.o
+[ 59%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/EscReport.c.o
+[ 59%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/EscStatus.c.o
+[ 59%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/EstimatorAidSource1d.c.o
+[ 59%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/EstimatorAidSource3d.c.o
+[ 59%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/EstimatorAidSource2d.c.o
+[ 59%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/EstimatorBias.c.o
+[ 59%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/EstimatorBias3d.c.o
+[ 59%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/EstimatorEventFlags.c.o
+[ 59%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/EstimatorInnovations.c.o
+[ 59%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/EstimatorFusionControl.c.o
+[ 59%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/EstimatorSelectorStatus.c.o
+[ 59%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/EstimatorSensorBias.c.o
+[ 59%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/EstimatorStates.c.o
+[ 59%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/EstimatorStatus.c.o
+[ 59%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/EstimatorStatusFlags.c.o
+[ 59%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/ExternalGimbalManagerStatus.c.o
+[ 59%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/FailsafeFlags.c.o
+[ 59%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/FailureDetectorStatus.c.o
+[ 59%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/FigureEightStatus.c.o
+[ 59%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/FailureInjection.c.o
+[ 59%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/FixedWingLateralGuidanceStatus.c.o
+[ 59%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/FixedWingLateralStatus.c.o
+[ 60%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/FixedWingTakeoffStatus.c.o
+[ 60%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/FixedWingRunwayControl.c.o
+[ 60%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/FlightPhaseEstimation.c.o
+[ 60%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/FollowTarget.c.o
+[ 60%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/FollowTargetStatus.c.o
+[ 60%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/FollowTargetEstimator.c.o
+[ 60%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/GainCompression.c.o
+[ 60%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/FuelTankStatus.c.o
+[ 60%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/GeneratorStatus.c.o
+[ 60%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/GeofenceResult.c.o
+[ 60%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/GeofenceStatus.c.o
+[ 60%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/GimbalControls.c.o
+[ 60%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/GimbalDeviceAttitudeStatus.c.o
+[ 60%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/GimbalDeviceInformation.c.o
+[ 60%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/GimbalDeviceSetAttitude.c.o
+[ 60%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/GimbalManagerInformation.c.o
+[ 60%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/GimbalManagerSetAttitude.c.o
+[ 60%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/GimbalManagerSetManualControl.c.o
+[ 60%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/GimbalManagerSetPitchyaw.c.o
+[ 60%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/GimbalManagerStatus.c.o
+[ 60%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/GpioConfig.c.o
+[ 60%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/GpioIn.c.o
+[ 60%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/GpioOut.c.o
+[ 60%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/GpioRequest.c.o
+[ 60%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/Gripper.c.o
+[ 60%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/GpsDump.c.o
+[ 60%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/HealthReport.c.o
+[ 60%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/HeaterStatus.c.o
+[ 60%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/InputRc.c.o
+[ 60%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/HoverThrustEstimate.c.o
+[ 60%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/InternalCombustionEngineControl.c.o
+[ 60%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/InternalCombustionEngineStatus.c.o
+[ 60%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/IridiumsbdStatus.c.o
+[ 60%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/IrlockReport.c.o
+[ 62%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/LandingGear.c.o
+[ 62%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/LandingGearWheel.c.o
+[ 62%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/LandingTargetInnovations.c.o
+[ 62%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/LandingTargetPose.c.o
+[ 62%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/LaunchDetectionStatus.c.o
+[ 62%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/LedControl.c.o
+[ 62%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/LogMessage.c.o
+[ 62%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/LoggerStatus.c.o
+[ 62%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/MagWorkerData.c.o
+[ 62%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/MagnetometerBiasEstimate.c.o
+[ 62%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/ManualControlSwitches.c.o
+[ 62%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/MavlinkLog.c.o
+[ 62%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/MavlinkTunnel.c.o
+[ 62%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/MessageFormatRequest.c.o
+[ 62%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/MessageFormatResponse.c.o
+[ 62%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/Mission.c.o
+[ 62%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/MissionResult.c.o
+[ 62%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/NavigatorMissionItem.c.o
+[ 62%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/MountOrientation.c.o
+[ 62%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/NavigatorStatus.c.o
+[ 62%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/NeuralControl.c.o
+[ 62%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/NfsUp.c.o
+[ 62%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/NormalizedUnsignedSetpoint.c.o
+[ 62%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/ObstacleDistance.c.o
+[ 62%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/OffboardControlMode.c.o
+[ 62%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/OpenDroneIdArmStatus.c.o
+[ 62%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/OnboardComputerStatus.c.o
+[ 62%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/OpenDroneIdBasicId.c.o
+[ 62%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/OpenDroneIdOperatorId.c.o
+[ 62%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/OpenDroneIdSelfId.c.o
+[ 62%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/OpenDroneIdSystem.c.o
+[ 62%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/OrbTest.c.o
+[ 62%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/OrbTestLarge.c.o
+[ 63%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/OrbTestMedium.c.o
+[ 63%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/OrbitStatus.c.o
+[ 63%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/ParameterResetRequest.c.o
+[ 63%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/ParameterSetUsedRequest.c.o
+[ 63%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/ParameterSetValueRequest.c.o
+[ 63%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/ParameterSetValueResponse.c.o
+[ 63%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/ParameterUpdate.c.o
+[ 63%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/Ping.c.o
+[ 63%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/PositionControllerLandingStatus.c.o
+[ 63%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/PositionControllerStatus.c.o
+[ 63%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/PositionSetpoint.c.o
+[ 63%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/PositionSetpointTriplet.c.o
+[ 63%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/PowerButtonState.c.o
+[ 63%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/PowerMonitor.c.o
+[ 63%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/PpsCapture.c.o
+[ 63%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/PurePursuitStatus.c.o
+[ 63%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/PwmInput.c.o
+[ 63%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/Px4ioStatus.c.o
+[ 63%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/QshellReq.c.o
+[ 63%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/QshellRetval.c.o
+[ 63%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/RadioStatus.c.o
+[ 63%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/RangingBeacon.c.o
+[ 63%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/RateCtrlStatus.c.o
+[ 63%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/RcChannels.c.o
+[ 63%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/RcParameterMap.c.o
+[ 63%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/Rpm.c.o
+[ 63%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/RtcmData.c.o
+[ 63%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/RtlStatus.c.o
+[ 63%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/RtlTimeEstimate.c.o
+[ 63%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/SatelliteInfo.c.o
+[ 63%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/SensorAccel.c.o
+[ 63%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/SensorAccelFifo.c.o
+[ 63%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/SensorAirflow.c.o
+[ 63%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/SensorBaro.c.o
+[ 64%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/SensorCombined.c.o
+[ 64%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/SensorCorrection.c.o
+[ 64%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/SensorGnss.c.o
+[ 64%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/SensorGnssRelative.c.o
+[ 64%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/SensorGnssRf.c.o
+[ 64%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/SensorGnssStatus.c.o
+[ 64%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/SensorGyro.c.o
+[ 64%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/SensorGyroFft.c.o
+[ 64%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/SensorGyroFifo.c.o
+[ 64%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/SensorHygrometer.c.o
+[ 64%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/SensorMag.c.o
+[ 64%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/SensorOpticalFlow.c.o
+[ 64%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/SensorPreflightMag.c.o
+[ 64%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/SensorSelection.c.o
+[ 64%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/SensorTemp.c.o
+[ 64%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/SensorUwb.c.o
+[ 64%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/SensorsStatus.c.o
+[ 64%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/SensorsStatusGnss.c.o
+[ 64%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/SensorsStatusImu.c.o
+[ 64%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/SurfaceVehicleAttitudeSetpoint.c.o
+[ 64%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/SurfaceVehicleAttitudeStatus.c.o
+[ 64%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/SurfaceVehicleCourseSetpoint.c.o
+[ 64%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/SurfaceVehiclePositionSetpoint.c.o
+[ 64%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/SurfaceVehicleRateSetpoint.c.o
+[ 64%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/SurfaceVehicleRateStatus.c.o
+[ 64%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/SurfaceVehicleSpeedSetpoint.c.o
+[ 64%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/SurfaceVehicleSpeedStatus.c.o
+[ 64%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/SurfaceVehicleSteeringSetpoint.c.o
+[ 64%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/SurfaceVehicleThrustSetpoint.c.o
+[ 64%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/SystemPower.c.o
+[ 64%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/TakeoffStatus.c.o
+[ 64%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/TaskStackInfo.c.o
+[ 64%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/TecsStatus.c.o
+[ 66%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/TelemetryStatus.c.o
+[ 66%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/TiltrotorExtraControls.c.o
+[ 66%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/TimesyncStatus.c.o
+[ 66%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/TrajectorySetpoint6dof.c.o
+[ 66%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/TransponderReport.c.o
+[ 66%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/TuneControl.c.o
+[ 66%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/UavcanFirmwareUpdate.c.o
+[ 66%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/UavcanParameterRequest.c.o
+[ 66%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/UavcanParameterValue.c.o
+[ 66%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/UlogStream.c.o
+[ 66%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/UlogStreamAck.c.o
+[ 66%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/VehicleAcceleration.c.o
+[ 66%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/VehicleAirData.c.o
+[ 66%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/VehicleConstraints.c.o
+[ 66%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/VehicleControlMode.c.o
+[ 66%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/VehicleGnss.c.o
+[ 66%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/VehicleGnssHeading.c.o
+[ 66%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/VehicleImu.c.o
+[ 66%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/VehicleImuStatus.c.o
+[ 66%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/VehicleLocalPositionSetpoint.c.o
+[ 66%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/VehicleMagnetometer.c.o
+[ 66%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/VehicleOpticalFlowVel.c.o
+[ 66%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/VehicleOpticalFlow.c.o
+[ 66%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/VehicleRoi.c.o
+[ 66%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/VehicleThrustSetpoint.c.o
+[ 66%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/VehicleTorqueSetpoint.c.o
+[ 66%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/VelocityLimits.c.o
+[ 66%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/Vtx.c.o
+[ 66%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/YawEstimatorStatus.c.o
+[ 66%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/WheelEncoders.c.o
+[ 66%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/ActuatorMotors.c.o
+[ 66%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/ActuatorServos.c.o
+[ 66%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/AirspeedValidated.c.o
+[ 67%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/ArmingCheckReply.c.o
+[ 67%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/ArmingCheckRequest.c.o
+[ 67%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/AuxGlobalPosition.c.o
+[ 67%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/BatteryStatus.c.o
+[ 67%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/ConfigOverrides.c.o
+[ 67%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/Event.c.o
+[ 67%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/FixedWingLateralSetpoint.c.o
+[ 67%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/FixedWingLongitudinalSetpoint.c.o
+[ 67%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/GotoSetpoint.c.o
+[ 67%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/LateralControlConfiguration.c.o
+[ 67%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/HomePosition.c.o
+[ 67%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/LongitudinalControlConfiguration.c.o
+[ 67%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/ModeCompleted.c.o
+[ 67%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/ManualControlSetpoint.c.o
+[ 67%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/RaptorInput.c.o
+[ 67%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/RaptorStatus.c.o
+[ 67%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/RegisterExtComponentReply.c.o
+[ 67%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/RegisterExtComponentRequest.c.o
+[ 67%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/SetpointConfig.c.o
+[ 67%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/SetpointConfigReply.c.o
+[ 67%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/TrajectorySetpoint.c.o
+[ 67%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/UnregisterExtComponent.c.o
+[ 67%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/VehicleAngularVelocity.c.o
+[ 67%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/VehicleAttitude.c.o
+[ 67%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/VehicleAttitudeSetpoint.c.o
+[ 67%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/VehicleCommand.c.o
+[ 67%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/VehicleCommandAck.c.o
+[ 67%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/VehicleLandDetected.c.o
+[ 67%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/VehicleGlobalPosition.c.o
+[ 67%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/VehicleLocalPosition.c.o
+[ 67%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/VehicleOdometry.c.o
+[ 67%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/VehicleRatesSetpoint.c.o
+[ 67%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/VehicleStatus.c.o
+[ 67%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/VtolVehicleStatus.c.o
+[ 68%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/Wind.c.o
+[ 68%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/DetectAndAvoid.c.o
+[ 68%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/DetectAndAvoidMostUrgent.c.o
+[ 68%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/TargetGnss.c.o
+[ 68%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/VteInput.c.o
+[ 68%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/VtePosition.c.o
+[ 68%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/VteOrientation.c.o
+[ 68%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/VteAidSource1d.c.o
+[ 68%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/VteAidSource3d.c.o
+[ 68%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/VteBiasInitStatus.c.o
+[ 68%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/FiducialMarkerPosReport.c.o
+[ 68%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/FiducialMarkerYawReport.c.o
+[ 68%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/PrecLandStatus.c.o
+[ 68%] Building C object msg/CMakeFiles/uorb_msgs.dir/px4/msg/PrecTakeoffStatus.c.o
+[ 68%] Linking CXX static library libuorb_msgs.a
+[ 81%] Built target uorb_msgs
+[ 81%] Building CXX object platforms/common/uORB/CMakeFiles/uORB.dir/Subscription.cpp.o
+[ 81%] Building CXX object platforms/common/uORB/CMakeFiles/uORB.dir/SubscriptionInterval.cpp.o
+[ 81%] Building CXX object platforms/common/uORB/CMakeFiles/uORB.dir/SubscriptionCallback.cpp.o
+[ 81%] Building CXX object platforms/common/uORB/CMakeFiles/uORB.dir/Publication.cpp.o
+[ 81%] Building CXX object platforms/common/uORB/CMakeFiles/uORB.dir/uORB.cpp.o
+[ 81%] Building CXX object platforms/common/uORB/CMakeFiles/uORB.dir/uORBUtils.cpp.o
+[ 81%] Building CXX object platforms/common/uORB/CMakeFiles/uORB.dir/uORBMessageFields.cpp.o
+[ 81%] Building CXX object platforms/common/uORB/CMakeFiles/uORB.dir/uORBDeviceMaster.cpp.o
+[ 81%] Building CXX object platforms/common/uORB/CMakeFiles/uORB.dir/uORBDeviceNode.cpp.o
+[ 81%] Building CXX object platforms/common/uORB/CMakeFiles/uORB.dir/uORBManager.cpp.o
+[ 81%] Linking CXX static library libuORB.a
+[ 81%] Built target uORB
+[ 81%] Building CXX object src/systemcmds/tune_control/CMakeFiles/systemcmds__tune_control.dir/tune_control.cpp.o
+[ 81%] Building CXX object src/systemcmds/topic_listener/CMakeFiles/systemcmds__topic_listener.dir/listener_main.cpp.o
+[ 81%] Building CXX object src/systemcmds/tests/hrt_test/CMakeFiles/systemcmds__tests__hrt_test.dir/hrt_test_start.cpp.o
+[ 81%] Building CXX object src/systemcmds/tests/CMakeFiles/systemcmds__tests.dir/test_atomic_bitset.cpp.o
+[ 81%] Building CXX object src/systemcmds/tests/hrt_test/CMakeFiles/systemcmds__tests__hrt_test.dir/hrt_test.cpp.o
+[ 81%] Linking CXX static library libsystemcmds__tune_control.a
+[ 81%] Linking CXX static library libsystemcmds__topic_listener.a
+[ 81%] Built target systemcmds__tune_control
+[ 81%] Built target systemcmds__topic_listener
+[ 81%] Linking CXX static library libsystemcmds__tests__hrt_test.a
+[ 81%] Building CXX object src/systemcmds/uorb/CMakeFiles/systemcmds__uorb.dir/uorb.cpp.o
+[ 81%] Building CXX object src/systemcmds/ver/CMakeFiles/systemcmds__ver.dir/ver.cpp.o
+[ 81%] Building CXX object src/systemcmds/tests/CMakeFiles/systemcmds__tests.dir/test_bitset.cpp.o
+[ 81%] Built target systemcmds__tests__hrt_test
+[ 82%] Linking CXX static library libsystemcmds__uorb.a
+[ 82%] Building CXX object src/systemcmds/work_queue/CMakeFiles/systemcmds__work_queue.dir/work_queue_main.cpp.o
+[ 82%] Linking CXX static library libsystemcmds__ver.a
+[ 82%] Building CXX object src/systemcmds/tests/CMakeFiles/systemcmds__tests.dir/test_bson.cpp.o
+[ 82%] Built target systemcmds__uorb
+[ 82%] Built target systemcmds__ver
+[ 82%] Linking CXX static library libsystemcmds__work_queue.a
+[ 82%] Building CXX object src/examples/fake_gps/CMakeFiles/modules__fake_gps.dir/FakeGps.cpp.o
+[ 82%] Building CXX object src/examples/fake_imu/CMakeFiles/modules__fake_imu.dir/FakeImu.cpp.o
+[ 82%] Built target systemcmds__work_queue
+[ 83%] Building CXX object src/examples/fake_magnetometer/CMakeFiles/examples__fake_magnetometer.dir/FakeMagnetometer.cpp.o
+[ 83%] Building CXX object src/systemcmds/tests/CMakeFiles/systemcmds__tests.dir/test_dataman.cpp.o
+[ 83%] Linking CXX static library libmodules__fake_gps.a
+[ 83%] Linking CXX static library libmodules__fake_imu.a
+[ 83%] Built target modules__fake_gps
+[ 83%] Built target modules__fake_imu
+[ 83%] Building C object src/systemcmds/tests/CMakeFiles/systemcmds__tests.dir/test_file.c.o
+[ 83%] Linking CXX static library libexamples__fake_magnetometer.a
+[ 83%] Building CXX object src/examples/hello/CMakeFiles/examples__hello.dir/hello_start.cpp.o
+[ 83%] Built target examples__fake_magnetometer
+[ 83%] Building CXX object src/examples/px4_mavlink_debug/CMakeFiles/examples__px4_mavlink_debug.dir/px4_mavlink_debug.cpp.o
+[ 83%] Linking CXX static library libexamples__hello.a
+[ 83%] Building C object src/systemcmds/tests/CMakeFiles/systemcmds__tests.dir/test_file2.c.o
+[ 83%] Built target examples__hello
+[ 83%] Linking CXX static library libexamples__px4_mavlink_debug.a
+[ 83%] Building CXX object src/systemcmds/tests/CMakeFiles/systemcmds__tests.dir/test_float.cpp.o
+[ 85%] Building C object src/systemcmds/tests/CMakeFiles/systemcmds__tests.dir/test_hott_telemetry.c.o
+[ 85%] Building CXX object src/systemcmds/tests/CMakeFiles/systemcmds__tests.dir/test_hrt.cpp.o
+[ 85%] Built target examples__px4_mavlink_debug
+[ 85%] Building C object src/examples/px4_simple_app/CMakeFiles/examples__px4_simple_app.dir/px4_simple_app.c.o
+[ 85%] Building CXX object src/examples/work_item/CMakeFiles/examples__work_item.dir/WorkItemExample.cpp.o
+[ 85%] Building CXX object src/modules/simulation/battery_simulator/CMakeFiles/modules__simulation__battery_simulator.dir/BatterySimulator.cpp.o
+[ 85%] Building CXX object src/systemcmds/tests/CMakeFiles/systemcmds__tests.dir/test_int.cpp.o
+[ 85%] Linking CXX static library libexamples__px4_simple_app.a
+[ 85%] Built target examples__px4_simple_app
+[ 85%] Building CXX object src/systemcmds/tests/CMakeFiles/systemcmds__tests.dir/test_i2c_spi_cli.cpp.o
+[ 85%] Building CXX object src/modules/navigator/CMakeFiles/modules__navigator.dir/navigator_main.cpp.o
+[ 85%] Linking CXX static library libexamples__work_item.a
+[ 85%] Built target examples__work_item
+[ 85%] Linking CXX static library libmodules__simulation__battery_simulator.a
+[ 85%] Building CXX object src/modules/simulation/pwm_out_sim/CMakeFiles/modules__simulation__pwm_out_sim.dir/PWMSim.cpp.o
+[ 85%] Built target modules__simulation__battery_simulator
+[ 85%] Building CXX object src/systemcmds/tests/CMakeFiles/systemcmds__tests.dir/test_IntrusiveQueue.cpp.o
+[ 85%] Building CXX object src/modules/simulation/sensor_agp_sim/CMakeFiles/modules__simulation__sensor_agp_sim.dir/SensorAgpSim.cpp.o
+[ 85%] Linking CXX static library libmodules__simulation__pwm_out_sim.a
+[ 85%] Linking CXX static library libmodules__simulation__sensor_agp_sim.a
+[ 85%] Building C object src/systemcmds/tests/CMakeFiles/systemcmds__tests.dir/test_led.c.o
+[ 85%] Built target modules__simulation__pwm_out_sim
+[ 85%] Built target modules__simulation__sensor_agp_sim
+[ 85%] Building CXX object src/systemcmds/tests/CMakeFiles/systemcmds__tests.dir/test_List.cpp.o
+[ 85%] Building CXX object src/modules/simulation/sensor_airspeed_sim/CMakeFiles/modules__simulation__sensor_airspeed_sim.dir/SensorAirspeedSim.cpp.o
+[ 85%] Building CXX object src/modules/simulation/sensor_baro_sim/CMakeFiles/modules__simulation__sensor_baro_sim.dir/SensorBaroSim.cpp.o
+[ 85%] Building CXX object src/systemcmds/tests/CMakeFiles/systemcmds__tests.dir/test_IntrusiveSortedList.cpp.o
+[ 85%] Linking CXX static library libmodules__simulation__sensor_baro_sim.a
+[ 85%] Linking CXX static library libmodules__simulation__sensor_airspeed_sim.a
+[ 85%] Built target modules__simulation__sensor_baro_sim
+[ 85%] Built target modules__simulation__sensor_airspeed_sim
+[ 85%] Building CXX object src/modules/navigator/CMakeFiles/modules__navigator.dir/navigator_mode.cpp.o
+[ 85%] Building CXX object src/modules/simulation/sensor_gps_sim/CMakeFiles/modules__simulation__sensor_gps_sim.dir/SensorGpsSim.cpp.o
+[ 85%] Building CXX object src/systemcmds/tests/CMakeFiles/systemcmds__tests.dir/test_mathlib.cpp.o
+[ 85%] Building CXX object src/modules/simulation/sensor_mag_sim/CMakeFiles/modules__simulation__senosr_mag_sim.dir/SensorMagSim.cpp.o
+[ 85%] Linking CXX static library libmodules__simulation__sensor_gps_sim.a
+[ 85%] Built target modules__simulation__sensor_gps_sim
+[ 85%] Building CXX object src/modules/navigator/CMakeFiles/modules__navigator.dir/full_mission_cache.cpp.o
+[ 85%] Linking CXX static library libmodules__simulation__senosr_mag_sim.a
+[ 85%] Building CXX object src/modules/navigator/CMakeFiles/modules__navigator.dir/mission_route_cache.cpp.o
+[ 85%] Built target modules__simulation__senosr_mag_sim
+[ 85%] Building CXX object src/systemcmds/tests/CMakeFiles/systemcmds__tests.dir/test_matrix.cpp.o
+[ 85%] Building CXX object src/modules/navigator/CMakeFiles/modules__navigator.dir/mission_base.cpp.o
+[ 85%] Building CXX object src/modules/simulation/simulator_mavlink/CMakeFiles/modules__simulation__simulator_mavlink.dir/SimulatorMavlink.cpp.o
+[ 85%] Building CXX object src/modules/navigator/CMakeFiles/modules__navigator.dir/mission_block.cpp.o
+[ 85%] Building CXX object src/modules/navigator/CMakeFiles/modules__navigator.dir/mission.cpp.o
+[ 85%] Building CXX object src/modules/navigator/CMakeFiles/modules__navigator.dir/course.cpp.o
+[ 85%] Building C object src/systemcmds/tests/CMakeFiles/systemcmds__tests.dir/test_param.c.o
+[ 85%] Building CXX object src/modules/navigator/CMakeFiles/modules__navigator.dir/loiter.cpp.o
+[ 85%] Building CXX object src/systemcmds/tests/CMakeFiles/systemcmds__tests.dir/test_parameters.cpp.o
+[ 85%] Building CXX object src/modules/navigator/CMakeFiles/modules__navigator.dir/rtl.cpp.o
+[ 85%] Building C object src/systemcmds/tests/CMakeFiles/systemcmds__tests.dir/test_perf.c.o
+[ 85%] Building CXX object src/systemcmds/tests/CMakeFiles/systemcmds__tests.dir/test_ppm.cpp.o
+[ 85%] Building CXX object src/systemcmds/tests/CMakeFiles/systemcmds__tests.dir/test_rc.cpp.o
+[ 85%] Linking CXX static library libmodules__simulation__simulator_mavlink.a
+[ 85%] Built target modules__simulation__simulator_mavlink
+[ 86%] Building CXX object src/modules/simulation/simulator_sih/CMakeFiles/modules__simulation__simulator_sih.dir/sih.cpp.o
+[ 86%] Building CXX object src/modules/simulation/system_power_simulator/CMakeFiles/modules__simulation__system_power_simulator.dir/SystemPowerSimulator.cpp.o
+[ 86%] Building CXX object src/modules/navigator/CMakeFiles/modules__navigator.dir/rtl_direct.cpp.o
+[ 86%] Building CXX object src/systemcmds/tests/CMakeFiles/systemcmds__tests.dir/test_search_min.cpp.o
+[ 86%] Linking CXX static library libmodules__simulation__system_power_simulator.a
+[ 86%] Building C object src/systemcmds/tests/CMakeFiles/systemcmds__tests.dir/test_sleep.c.o
+[ 86%] Built target modules__simulation__system_power_simulator
+[ 86%] Building CXX object src/modules/navigator/CMakeFiles/modules__navigator.dir/rtl_direct_mission_land.cpp.o
+[ 86%] Building C object src/systemcmds/tests/CMakeFiles/systemcmds__tests.dir/test_uart_baudchange.c.o
+[ 86%] Building C object src/systemcmds/tests/CMakeFiles/systemcmds__tests.dir/test_uart_console.c.o
+[ 86%] Building C object src/systemcmds/tests/CMakeFiles/systemcmds__tests.dir/test_uart_loopback.c.o
+[ 86%] Building CXX object src/modules/navigator/CMakeFiles/modules__navigator.dir/rtl_mission_fast.cpp.o
+[ 86%] Building C object src/systemcmds/tests/CMakeFiles/systemcmds__tests.dir/test_uart_send.c.o
+[ 86%] Building CXX object src/systemcmds/tests/CMakeFiles/systemcmds__tests.dir/test_versioning.cpp.o
+[ 86%] Building CXX object src/modules/temperature_compensation/CMakeFiles/modules__temperature_compensation.dir/TemperatureCompensationModule.cpp.o
+[ 86%] Building C object src/systemcmds/tests/CMakeFiles/systemcmds__tests.dir/test_cli.c.o
+[ 86%] Building CXX object src/modules/navigator/CMakeFiles/modules__navigator.dir/rtl_mission_fast_reverse.cpp.o
+[ 86%] Building C object src/systemcmds/tests/CMakeFiles/systemcmds__tests.dir/tests_main.c.o
+[ 86%] Linking CXX static library libsystemcmds__tests.a
+[ 86%] Building CXX object src/modules/temperature_compensation/CMakeFiles/modules__temperature_compensation.dir/TemperatureCompensation.cpp.o
+[ 86%] Built target systemcmds__tests
+[ 86%] Building CXX object src/modules/uuv_att_control/CMakeFiles/modules__uuv_att_control.dir/uuv_att_control.cpp.o
+[ 86%] Building CXX object src/modules/navigator/CMakeFiles/modules__navigator.dir/takeoff.cpp.o
+[ 86%] Building CXX object src/modules/temperature_compensation/CMakeFiles/modules__temperature_compensation.dir/temperature_calibration/accel.cpp.o
+[ 86%] Building CXX object src/modules/navigator/CMakeFiles/modules__navigator.dir/land.cpp.o
+[ 86%] Linking CXX static library libmodules__uuv_att_control.a
+[ 86%] Built target modules__uuv_att_control
+[ 86%] Building CXX object src/modules/uuv_pos_control/CMakeFiles/modules__uuv_pos_control.dir/uuv_pos_control.cpp.o
+[ 86%] Building CXX object src/modules/temperature_compensation/CMakeFiles/modules__temperature_compensation.dir/temperature_calibration/baro.cpp.o
+[ 86%] Building CXX object src/modules/navigator/CMakeFiles/modules__navigator.dir/precland.cpp.o
+[ 86%] Linking CXX static library libmodules__simulation__simulator_sih.a
+[ 86%] Built target modules__simulation__simulator_sih
+[ 86%] Building CXX object src/modules/navigator/CMakeFiles/modules__navigator.dir/mission_feasibility_checker.cpp.o
+[ 86%] Building CXX object src/modules/temperature_compensation/CMakeFiles/modules__temperature_compensation.dir/temperature_calibration/gyro.cpp.o
+[ 86%] Linking CXX static library libmodules__uuv_pos_control.a
+[ 86%] Built target modules__uuv_pos_control
+[ 86%] Building CXX object src/modules/navigator/CMakeFiles/modules__navigator.dir/geofence.cpp.o
+[ 86%] Building CXX object src/modules/temperature_compensation/CMakeFiles/modules__temperature_compensation.dir/temperature_calibration/mag.cpp.o
+[ 86%] Building CXX object src/modules/navigator/CMakeFiles/modules__navigator.dir/mission_route_geofence.cpp.o
+[ 86%] Building CXX object src/modules/navigator/CMakeFiles/modules__navigator.dir/rtl_geofence_avoidance_helper.cpp.o
+[ 86%] Building CXX object src/modules/navigator/CMakeFiles/modules__navigator.dir/vtol_takeoff.cpp.o
+[ 86%] Building CXX object src/modules/navigator/CMakeFiles/modules__navigator.dir/prec_takeoff.cpp.o
+[ 86%] Building CXX object src/modules/temperature_compensation/CMakeFiles/modules__temperature_compensation.dir/temperature_calibration/task.cpp.o
+[ 86%] Linking CXX static library libmodules__temperature_compensation.a
+[ 86%] Building CXX object src/modules/uxrce_dds_client/CMakeFiles/modules__uxrce_dds_client.dir/uxrce_dds_client.cpp.o
+[ 86%] Built target modules__temperature_compensation
+[ 86%] Building CXX object src/modules/vision_target_estimator/CMakeFiles/modules__vision_target_estimator.dir/VisionTargetEst.cpp.o
+[ 86%] Linking CXX static library libmodules__navigator.a
+[ 87%] Building CXX object src/modules/vtol_att_control/CMakeFiles/modules__vtol_att_control.dir/vtol_att_control_main.cpp.o
+[ 87%] Built target modules__navigator
+[ 87%] Building CXX object src/modules/zenoh/CMakeFiles/modules__zenoh.dir/zenoh.cpp.o
+[ 87%] Building CXX object src/modules/vtol_att_control/CMakeFiles/modules__vtol_att_control.dir/tiltrotor.cpp.o
+[ 87%] Building CXX object src/modules/vision_target_estimator/CMakeFiles/modules__vision_target_estimator.dir/tasks/PrecLandTask.cpp.o
+[ 87%] Building CXX object src/modules/vtol_att_control/CMakeFiles/modules__vtol_att_control.dir/vtol_type.cpp.o
+[ 87%] Building CXX object src/modules/vision_target_estimator/CMakeFiles/modules__vision_target_estimator.dir/tasks/PrecTakeoffTask.cpp.o
+[ 87%] Building CXX object src/modules/vision_target_estimator/CMakeFiles/modules__vision_target_estimator.dir/Position/VTEPosition.cpp.o
+[ 87%] Building CXX object src/modules/vtol_att_control/CMakeFiles/modules__vtol_att_control.dir/tailsitter.cpp.o
+[ 87%] Building CXX object src/modules/zenoh/CMakeFiles/modules__zenoh.dir/zenoh_config.cpp.o
+[ 87%] Building CXX object src/modules/uxrce_dds_client/CMakeFiles/modules__uxrce_dds_client.dir/vehicle_command_srv.cpp.o
+[ 87%] Building CXX object src/modules/vtol_att_control/CMakeFiles/modules__vtol_att_control.dir/standard.cpp.o
+[ 87%] Linking CXX static library libmodules__uxrce_dds_client.a
+[ 87%] Building CXX object src/modules/zenoh/CMakeFiles/modules__zenoh.dir/publishers/zenoh_publisher.cpp.o
+[ 87%] Built target modules__uxrce_dds_client
+[ 87%] Building CXX object src/systemcmds/actuator_test/CMakeFiles/systemcmds__actuator_test.dir/actuator_test.cpp.o
+[ 87%] Linking CXX static library libmodules__vtol_att_control.a
+[ 87%] Linking CXX static library libsystemcmds__actuator_test.a
+[ 87%] Built target modules__vtol_att_control
+[ 87%] Building CXX object src/modules/vision_target_estimator/CMakeFiles/modules__vision_target_estimator.dir/Position/KF_position.cpp.o
+[ 87%] Building CXX object src/modules/zenoh/CMakeFiles/modules__zenoh.dir/subscribers/zenoh_subscriber.cpp.o
+[ 87%] Built target systemcmds__actuator_test
+[ 87%] Building CXX object src/modules/vision_target_estimator/CMakeFiles/modules__vision_target_estimator.dir/Orientation/VTEOrientation.cpp.o
+[ 87%] Building CXX object src/systemcmds/bsondump/CMakeFiles/systemcmds__bsondump.dir/bsondump.cpp.o
+[ 87%] Linking CXX static library libsystemcmds__bsondump.a
+[ 87%] Linking CXX static library libmodules__zenoh.a
+[ 87%] Built target systemcmds__bsondump
+[ 87%] Built target modules__zenoh
+[ 87%] Building CXX object src/systemcmds/dyn/CMakeFiles/systemcmds__dyn.dir/dyn.cpp.o
+[ 87%] Building CXX object src/modules/vision_target_estimator/CMakeFiles/modules__vision_target_estimator.dir/Orientation/KF_orientation.cpp.o
+[ 87%] Building CXX object src/systemcmds/failure/CMakeFiles/systemcmds__failure.dir/failure.cpp.o
+[ 87%] Building CXX object src/systemcmds/led_control/CMakeFiles/systemcmds__led_control.dir/led_control.cpp.o
+[ 87%] Linking CXX static library libsystemcmds__dyn.a
+[ 87%] Built target systemcmds__dyn
+[ 87%] Building CXX object src/systemcmds/param/CMakeFiles/systemcmds__param.dir/param.cpp.o
+[ 87%] Linking CXX static library libsystemcmds__led_control.a
+[ 87%] Linking CXX static library libsystemcmds__failure.a
+[ 87%] Built target systemcmds__led_control
+[ 87%] Building CXX object src/systemcmds/perf/CMakeFiles/systemcmds__perf.dir/perf.cpp.o
+[ 87%] Built target systemcmds__failure
+[ 87%] Building CXX object src/systemcmds/sd_bench/CMakeFiles/systemcmds__sd_bench.dir/sd_bench.cpp.o
+[ 87%] Linking CXX static library libsystemcmds__perf.a
+[ 87%] Linking CXX static library libsystemcmds__param.a
+[ 87%] Built target systemcmds__perf
+[ 87%] Linking CXX static library libsystemcmds__sd_bench.a
+[ 87%] Building CXX object src/systemcmds/shutdown/CMakeFiles/systemcmds__shutdown.dir/shutdown.cpp.o
+[ 87%] Linking CXX static library libmodules__vision_target_estimator.a
+[ 87%] Built target systemcmds__param
+[ 87%] Built target systemcmds__sd_bench
+[ 87%] Building CXX object src/systemcmds/system_time/CMakeFiles/systemcmds__system_time.dir/system_time.cpp.o
+[ 87%] Building CXX object src/modules/failure_injection_manager/CMakeFiles/modules__failure_injection_manager.dir/FailureInjectionManager.cpp.o
+[ 87%] Built target modules__vision_target_estimator
+[ 87%] Linking CXX static library libsystemcmds__shutdown.a
+[ 87%] Building CXX object src/modules/flight_mode_manager/CMakeFiles/modules__flight_mode_manager.dir/FlightModeManager.cpp.o
+[ 87%] Linking CXX static library libsystemcmds__system_time.a
+[ 87%] Built target systemcmds__shutdown
+[ 87%] Building CXX object src/modules/fw_att_control/CMakeFiles/modules__fw_att_control.dir/FixedwingAttitudeControl.cpp.o
+[ 87%] Built target systemcmds__system_time
+[ 87%] Building CXX object src/modules/fw_autotune_attitude_control/CMakeFiles/fw_autotune_attitude_control.dir/fw_autotune_attitude_control.cpp.o
+[ 87%] Building CXX object src/modules/failure_injection_manager/CMakeFiles/modules__failure_injection_manager.dir/FailureTable.cpp.o
+[ 87%] Linking CXX static library libmodules__failure_injection_manager.a
+[ 87%] Building CXX object src/modules/flight_mode_manager/CMakeFiles/modules__flight_mode_manager.dir/FlightTasks_generated.cpp.o
+[ 87%] Built target modules__failure_injection_manager
+[ 87%] Building CXX object src/modules/fw_lateral_longitudinal_control/CMakeFiles/modules__fw_lateral_longitudinal_control.dir/FwLateralLongitudinalControl.cpp.o
+[ 87%] Building CXX object src/modules/fw_att_control/CMakeFiles/modules__fw_att_control.dir/fw_wheel_controller.cpp.o
+[ 87%] Linking CXX static library libfw_autotune_attitude_control.a
+[ 87%] Linking CXX static library libmodules__fw_att_control.a
+[ 87%] Built target fw_autotune_attitude_control
+[ 87%] Linking CXX static library libmodules__flight_mode_manager.a
+[ 87%] Building CXX object src/modules/fw_mode_manager/CMakeFiles/modules__fw_mode_manager.dir/FixedWingModeManager.cpp.o
+[ 87%] Built target modules__fw_att_control
+[ 87%] Built target modules__flight_mode_manager
+[ 87%] Building CXX object src/modules/fw_rate_control/CMakeFiles/modules__fw_rate_control.dir/FixedwingRateControl.cpp.o
+[ 87%] Building CXX object src/modules/gimbal/CMakeFiles/drivers__gimbal.dir/input.cpp.o
+[ 87%] Building CXX object src/modules/gimbal/CMakeFiles/drivers__gimbal.dir/input_fixed.cpp.o
+[ 87%] Linking CXX static library libmodules__fw_lateral_longitudinal_control.a
+[ 87%] Building CXX object src/modules/gimbal/CMakeFiles/drivers__gimbal.dir/input_mavlink.cpp.o
+[ 87%] Built target modules__fw_lateral_longitudinal_control
+[ 87%] Building CXX object src/modules/fw_mode_manager/CMakeFiles/modules__fw_mode_manager.dir/FirstOrderHoldAltitude.cpp.o
+[ 87%] Building CXX object src/modules/fw_mode_manager/CMakeFiles/modules__fw_mode_manager.dir/ControllerConfigurationHandler.cpp.o
+[ 87%] Linking CXX static library libmodules__fw_rate_control.a
+[ 87%] Built target modules__fw_rate_control
+[ 87%] Building CXX object src/modules/gimbal/CMakeFiles/drivers__gimbal.dir/input_rc.cpp.o
+[ 87%] Building CXX object src/modules/fw_mode_manager/CMakeFiles/modules__fw_mode_manager.dir/ParachuteRelease.cpp.o
+[ 87%] Building CXX object src/modules/gimbal/CMakeFiles/drivers__gimbal.dir/input_test.cpp.o
+[ 87%] Building CXX object src/modules/gyro_calibration/CMakeFiles/modules__gyro_calibration.dir/GyroCalibration.cpp.o
+[ 87%] Building CXX object src/modules/gimbal/CMakeFiles/drivers__gimbal.dir/output.cpp.o
+[ 87%] Building CXX object src/modules/gyro_fft/CMakeFiles/modules__gyro_fft.dir/GyroFFT.cpp.o
+[ 87%] Building CXX object src/modules/gimbal/CMakeFiles/drivers__gimbal.dir/output_mavlink.cpp.o
+[ 87%] Linking CXX static library libmodules__gyro_calibration.a
+[ 87%] Built target modules__gyro_calibration
+[ 87%] Building CXX object src/modules/land_detector/CMakeFiles/modules__land_detector.dir/land_detector_main.cpp.o
+[ 87%] Linking CXX static library libmodules__fw_mode_manager.a
+[ 87%] Building CXX object src/modules/gimbal/CMakeFiles/drivers__gimbal.dir/output_rc.cpp.o
+[ 87%] Built target modules__fw_mode_manager
+[ 87%] Building C object src/modules/gyro_fft/CMakeFiles/modules__gyro_fft.dir/CMSIS_5/CMSIS/DSP/Source/BasicMathFunctions/arm_mult_q15.c.o
+[ 87%] Building CXX object src/modules/load_mon/CMakeFiles/modules__load_mon.dir/LoadMon.cpp.o
+[ 89%] Building C object src/modules/gyro_fft/CMakeFiles/modules__gyro_fft.dir/CMSIS_5/CMSIS/DSP/Source/CommonTables/arm_common_tables.c.o
+[ 89%] Building CXX object src/modules/land_detector/CMakeFiles/modules__land_detector.dir/LandDetector.cpp.o
+[ 89%] Building CXX object src/modules/gimbal/CMakeFiles/drivers__gimbal.dir/output_gimbal_manager.cpp.o
+[ 89%] Linking CXX static library libmodules__load_mon.a
+[ 89%] Built target modules__load_mon
+[ 89%] Building CXX object src/modules/local_position_estimator/CMakeFiles/modules__local_position_estimator.dir/BlockLocalPositionEstimator.cpp.o
+[ 89%] Building CXX object src/modules/gimbal/CMakeFiles/drivers__gimbal.dir/gimbal.cpp.o
+[ 89%] Building C object src/modules/gyro_fft/CMakeFiles/modules__gyro_fft.dir/CMSIS_5/CMSIS/DSP/Source/CommonTables/arm_const_structs.c.o
+[ 89%] Building CXX object src/modules/land_detector/CMakeFiles/modules__land_detector.dir/MulticopterLandDetector.cpp.o
+[ 89%] Building C object src/modules/gyro_fft/CMakeFiles/modules__gyro_fft.dir/CMSIS_5/CMSIS/DSP/Source/SupportFunctions/arm_float_to_q15.c.o
+[ 89%] Building C object src/modules/gyro_fft/CMakeFiles/modules__gyro_fft.dir/CMSIS_5/CMSIS/DSP/Source/TransformFunctions/arm_bitreversal2.c.o
+[ 89%] Linking CXX static library libdrivers__gimbal.a
+[ 89%] Building C object src/modules/gyro_fft/CMakeFiles/modules__gyro_fft.dir/CMSIS_5/CMSIS/DSP/Source/TransformFunctions/arm_cfft_q15.c.o
+[ 89%] Built target drivers__gimbal
+[ 89%] Building CXX object src/modules/local_position_estimator/CMakeFiles/modules__local_position_estimator.dir/sensors/flow.cpp.o
+[ 89%] Building C object src/modules/gyro_fft/CMakeFiles/modules__gyro_fft.dir/CMSIS_5/CMSIS/DSP/Source/TransformFunctions/arm_cfft_radix4_q15.c.o
+[ 89%] Building CXX object src/modules/land_detector/CMakeFiles/modules__land_detector.dir/FixedwingLandDetector.cpp.o
+[ 89%] Building C object src/modules/gyro_fft/CMakeFiles/modules__gyro_fft.dir/CMSIS_5/CMSIS/DSP/Source/TransformFunctions/arm_rfft_init_q15.c.o
+[ 89%] Building CXX object src/modules/land_detector/CMakeFiles/modules__land_detector.dir/VtolLandDetector.cpp.o
+[ 89%] Building C object src/modules/gyro_fft/CMakeFiles/modules__gyro_fft.dir/CMSIS_5/CMSIS/DSP/Source/TransformFunctions/arm_rfft_q15.c.o
+[ 89%] Building CXX object src/modules/land_detector/CMakeFiles/modules__land_detector.dir/RoverLandDetector.cpp.o
+[ 89%] Building CXX object src/modules/local_position_estimator/CMakeFiles/modules__local_position_estimator.dir/sensors/lidar.cpp.o
+[ 89%] Linking CXX static library libmodules__gyro_fft.a
+[ 89%] Built target modules__gyro_fft
+[ 89%] Building CXX object src/modules/land_detector/CMakeFiles/modules__land_detector.dir/AirshipLandDetector.cpp.o
+[ 89%] Building CXX object src/modules/logger/CMakeFiles/modules__logger.dir/logged_topics.cpp.o
+[ 89%] Building CXX object src/modules/local_position_estimator/CMakeFiles/modules__local_position_estimator.dir/sensors/sonar.cpp.o
+[ 89%] Building CXX object src/modules/local_position_estimator/CMakeFiles/modules__local_position_estimator.dir/sensors/gps.cpp.o
+[ 89%] Linking CXX static library libmodules__land_detector.a
+[ 89%] Building CXX object src/modules/logger/CMakeFiles/modules__logger.dir/logger.cpp.o
+[ 89%] Built target modules__land_detector
+[ 89%] Building CXX object src/modules/mag_bias_estimator/CMakeFiles/modules__mag_bias_estimator.dir/MagBiasEstimator.cpp.o
+[ 89%] Building CXX object src/modules/local_position_estimator/CMakeFiles/modules__local_position_estimator.dir/sensors/baro.cpp.o
+[ 89%] Building CXX object src/modules/logger/CMakeFiles/modules__logger.dir/log_writer.cpp.o
+[ 89%] Building CXX object src/modules/local_position_estimator/CMakeFiles/modules__local_position_estimator.dir/sensors/vision.cpp.o
+[ 89%] Linking CXX static library libmodules__mag_bias_estimator.a
+[ 89%] Built target modules__mag_bias_estimator
+[ 89%] Building CXX object src/modules/logger/CMakeFiles/modules__logger.dir/log_writer_file.cpp.o
+[ 89%] Building CXX object src/modules/local_position_estimator/CMakeFiles/modules__local_position_estimator.dir/sensors/mocap.cpp.o
+[ 89%] Building CXX object src/modules/local_position_estimator/CMakeFiles/modules__local_position_estimator.dir/sensors/land.cpp.o
+[ 90%] Building CXX object src/modules/logger/CMakeFiles/modules__logger.dir/log_writer_mavlink.cpp.o
+[ 90%] Building CXX object src/modules/local_position_estimator/CMakeFiles/modules__local_position_estimator.dir/sensors/landing_target.cpp.o
+[ 90%] Building CXX object src/modules/manual_control/CMakeFiles/modules__manual_control.dir/ManualControl.cpp.o
+[ 90%] Building CXX object src/modules/logger/CMakeFiles/modules__logger.dir/util.cpp.o
+[ 90%] Building CXX object src/modules/logger/CMakeFiles/modules__logger.dir/util_parse.cpp.o
+[ 90%] Building CXX object src/lib/gnss/CMakeFiles/gnss.dir/correction_framer.cpp.o
+[ 90%] Building CXX object src/modules/logger/CMakeFiles/modules__logger.dir/watchdog.cpp.o
+[ 90%] Linking CXX static library libmodules__local_position_estimator.a
+[ 90%] Built target modules__local_position_estimator
+[ 90%] Building CXX object src/modules/manual_control/CMakeFiles/modules__manual_control.dir/ManualControlSelector.cpp.o
+[ 90%] Linking CXX static library libmodules__logger.a
+[ 90%] Building CXX object src/modules/mc_att_control/CMakeFiles/modules__mc_att_control.dir/mc_att_control_main.cpp.o
+[ 90%] Building CXX object src/lib/gnss/CMakeFiles/gnss.dir/correction_injector.cpp.o
+[ 90%] Built target modules__logger
+[ 90%] Linking CXX static library libmodules__manual_control.a
+[ 90%] Building CXX object src/modules/mc_autotune_attitude_control/CMakeFiles/mc_autotune_attitude_control.dir/mc_autotune_attitude_control.cpp.o
+[ 90%] Built target modules__manual_control
+[ 90%] Building CXX object src/modules/mc_hover_thrust_estimator/CMakeFiles/modules__mc_hover_thrust_estimator.dir/MulticopterHoverThrustEstimator.cpp.o
+[ 90%] Linking CXX static library libgnss.a
+[ 90%] Built target gnss
+[ 90%] Building CXX object src/modules/mc_pos_control/CMakeFiles/modules__mc_pos_control.dir/MulticopterPositionControl.cpp.o
+[ 90%] Linking CXX static library libmodules__mc_att_control.a
+[ 90%] Linking CXX static library libmodules__mc_hover_thrust_estimator.a
+[ 90%] Built target modules__mc_att_control
+[ 90%] Linking CXX static library libmc_autotune_attitude_control.a
+[ 90%] Built target modules__mc_hover_thrust_estimator
+[ 90%] Building CXX object src/modules/mc_rate_control/CMakeFiles/modules__mc_rate_control.dir/MulticopterRateControl.cpp.o
+[ 90%] Built target mc_autotune_attitude_control
+[ 90%] Building CXX object platforms/common/uORB/uORB_tests/CMakeFiles/modules__uORB__uORB_tests.dir/uORB_tests_main.cpp.o
+[ 90%] Building CXX object platforms/common/uORB/uORB_tests/CMakeFiles/modules__uORB__uORB_tests.dir/uORBTest_UnitTest.cpp.o
+[ 90%] Building CXX object platforms/common/px4_work_queue/test/CMakeFiles/lib__work_queue__test__wqueue_test.dir/wqueue_main.cpp.o
+[ 90%] Building CXX object platforms/common/px4_work_queue/test/CMakeFiles/lib__work_queue__test__wqueue_test.dir/wqueue_scheduled_test.cpp.o
+[ 90%] Linking CXX static library libmodules__mc_rate_control.a
+[ 90%] Built target modules__mc_rate_control
+[ 90%] Linking CXX static library libmodules__uORB__uORB_tests.a
+[ 90%] Building CXX object platforms/common/px4_work_queue/test/CMakeFiles/lib__work_queue__test__wqueue_test.dir/wqueue_start.cpp.o
+[ 90%] Building CXX object src/drivers/camera_trigger/CMakeFiles/drivers__camera_trigger.dir/camera_trigger.cpp.o
+[ 90%] Built target modules__uORB__uORB_tests
+[ 90%] Building CXX object src/drivers/distance_sensor/lightware_laser_serial/CMakeFiles/drivers__distance_sensor__lightware_laser_serial.dir/lightware_laser_serial.cpp.o
+[ 90%] Building CXX object platforms/common/px4_work_queue/test/CMakeFiles/lib__work_queue__test__wqueue_test.dir/wqueue_test.cpp.o
+[ 90%] Linking CXX static library libmodules__mc_pos_control.a
+[ 90%] Built target modules__mc_pos_control
+[ 91%] Building CXX object src/modules/payload_deliverer/CMakeFiles/modules__payload_deliverer.dir/payload_deliverer.cpp.o
+[ 91%] Linking CXX static library liblib__work_queue__test__wqueue_test.a
+[ 91%] Building CXX object src/drivers/distance_sensor/lightware_laser_serial/CMakeFiles/drivers__distance_sensor__lightware_laser_serial.dir/lightware_laser_serial_main.cpp.o
+[ 91%] Building CXX object src/drivers/camera_trigger/CMakeFiles/drivers__camera_trigger.dir/interfaces/src/camera_interface.cpp.o
+[ 91%] Built target lib__work_queue__test__wqueue_test
+[ 91%] Building CXX object src/modules/rc_update/CMakeFiles/modules__rc_update.dir/rc_update.cpp.o
+[ 91%] Building CXX object src/drivers/camera_trigger/CMakeFiles/drivers__camera_trigger.dir/interfaces/src/pwm.cpp.o
+[ 91%] Building CXX object src/drivers/distance_sensor/lightware_laser_serial/CMakeFiles/drivers__distance_sensor__lightware_laser_serial.dir/parser.cpp.o
+[ 91%] Building CXX object src/drivers/camera_trigger/CMakeFiles/drivers__camera_trigger.dir/interfaces/src/seagull_map2.cpp.o
+[ 91%] Building CXX object src/modules/payload_deliverer/CMakeFiles/modules__payload_deliverer.dir/gripper.cpp.o
+[ 91%] Linking CXX static library libdrivers__distance_sensor__lightware_laser_serial.a
+[ 93%] Building CXX object src/drivers/camera_trigger/CMakeFiles/drivers__camera_trigger.dir/interfaces/src/gpio.cpp.o
+[ 93%] Built target drivers__distance_sensor__lightware_laser_serial
+[ 93%] Linking CXX static library libdrivers__camera_trigger.a
+[ 93%] Linking CXX static library libmodules__payload_deliverer.a
+[ 93%] Building CXX object src/modules/replay/CMakeFiles/modules__replay.dir/replay_main.cpp.o
+[ 93%] Built target drivers__camera_trigger
+[ 93%] Building CXX object src/modules/replay/CMakeFiles/modules__replay.dir/Replay.cpp.o
+[ 93%] Built target modules__payload_deliverer
+[ 93%] Building CXX object src/modules/replay/CMakeFiles/modules__replay.dir/ReplayEkf2.cpp.o
+[ 93%] Linking CXX static library libmodules__rc_update.a
+[ 93%] Built target modules__rc_update
+[ 93%] Building CXX object src/modules/rover_ackermann/CMakeFiles/modules__rover_ackermann.dir/RoverAckermann.cpp.o
+[ 93%] Linking CXX static library libmodules__rover_ackermann.a
+[ 93%] Built target modules__rover_ackermann
+[ 93%] Building CXX object src/modules/rover_differential/CMakeFiles/modules__rover_differential.dir/RoverDifferential.cpp.o
+[ 93%] Building CXX object src/modules/rover_mecanum/CMakeFiles/modules__rover_mecanum.dir/RoverMecanum.cpp.o
+[ 93%] Linking CXX static library libmodules__rover_differential.a
+[ 93%] Built target modules__rover_differential
+[ 93%] Linking CXX static library libmodules__rover_mecanum.a
+[ 93%] Building CXX object src/modules/sensors/CMakeFiles/modules__sensors.dir/sensors.cpp.o
+[ 93%] Building CXX object src/modules/sensors/CMakeFiles/modules__sensors.dir/voted_sensors_update.cpp.o
+[ 93%] Built target modules__rover_mecanum
+[ 93%] Building CXX object src/lib/rc/rc_tests/CMakeFiles/lib__rc__rc_tests.dir/RCTest.cpp.o
+[ 93%] Linking CXX static library liblib__rc__rc_tests.a
+[ 93%] Building CXX object src/drivers/distance_sensor/lightware_laser_serial/tests/CMakeFiles/drivers__distance_sensor__lightware_laser_serial__tests.dir/lightware_laser_test.cpp.o
+[ 93%] Linking CXX static library libmodules__sensors.a
+[ 93%] Built target lib__rc__rc_tests
+[ 93%] Building CXX object src/drivers/gnss/septentrio/CMakeFiles/driver__septentrio.dir/septentrio.cpp.o
+[ 93%] Built target modules__sensors
+[ 93%] Linking CXX static library libdrivers__distance_sensor__lightware_laser_serial__tests.a
+[ 93%] Building CXX object src/drivers/gps/CMakeFiles/drivers__gps.dir/gps.cpp.o
+[ 93%] Built target drivers__distance_sensor__lightware_laser_serial__tests
+[ 93%] Building CXX object src/drivers/osd/msp_osd/CMakeFiles/drivers__osd__msp_osd.dir/msp_osd.cpp.o
+[ 93%] Building CXX object src/drivers/osd/msp_osd/CMakeFiles/drivers__osd__msp_osd.dir/MspV1.cpp.o
+[ 93%] Building CXX object src/drivers/gps/CMakeFiles/drivers__gps.dir/devices/src/gps_helper.cpp.o
+[ 93%] Linking CXX static library libmodules__replay.a
+[ 93%] Building CXX object src/drivers/osd/msp_osd/CMakeFiles/drivers__osd__msp_osd.dir/uorb_to_msp.cpp.o
+[ 93%] Built target modules__replay
+[ 93%] Building CXX object src/drivers/gnss/septentrio/CMakeFiles/driver__septentrio.dir/util.cpp.o
+[ 93%] Building CXX object src/drivers/gnss/septentrio/CMakeFiles/driver__septentrio.dir/rtcm.cpp.o
+[ 93%] Building CXX object src/drivers/gps/CMakeFiles/drivers__gps.dir/devices/src/ubx.cpp.o
+[ 93%] Building CXX object src/drivers/gnss/septentrio/CMakeFiles/driver__septentrio.dir/sbf/decoder.cpp.o
+[ 93%] Linking CXX static library libdrivers__osd__msp_osd.a
+[ 93%] Building CXX object src/drivers/rc/crsf_rc/CMakeFiles/drivers__rc__crsf_rc.dir/CrsfRc.cpp.o
+[ 93%] Linking CXX static library libdriver__septentrio.a
+[ 93%] Built target drivers__osd__msp_osd
+[ 93%] Built target driver__septentrio
+[ 93%] Building CXX object src/drivers/tone_alarm/CMakeFiles/drivers__tone_alarm.dir/ToneAlarm.cpp.o
+[ 93%] Building CXX object src/modules/airship_att_control/CMakeFiles/modules__airship_att_control.dir/airship_att_control_main.cpp.o
+[ 93%] Building CXX object src/drivers/rc/crsf_rc/CMakeFiles/drivers__rc__crsf_rc.dir/QueueBuffer.cpp.o
+[ 93%] Linking CXX static library libdrivers__tone_alarm.a
+[ 93%] Built target drivers__tone_alarm
+[ 93%] Building CXX object src/drivers/rc/crsf_rc/CMakeFiles/drivers__rc__crsf_rc.dir/CrsfParser.cpp.o
+[ 93%] Building CXX object src/drivers/gps/CMakeFiles/drivers__gps.dir/devices/src/mtk.cpp.o
+[ 93%] Linking CXX static library libmodules__airship_att_control.a
+[ 93%] Building CXX object src/drivers/rc/crsf_rc/CMakeFiles/drivers__rc__crsf_rc.dir/Crc8.cpp.o
+[ 93%] Built target modules__airship_att_control
+[ 93%] Building CXX object src/drivers/gps/CMakeFiles/drivers__gps.dir/devices/src/ashtech.cpp.o
+[ 93%] Linking CXX static library libdrivers__rc__crsf_rc.a
+[ 93%] Building CXX object src/modules/airspeed_selector/CMakeFiles/modules__airspeed_selector.dir/airspeed_selector_main.cpp.o
+[ 93%] Built target drivers__rc__crsf_rc
+[ 93%] Building CXX object src/drivers/gps/CMakeFiles/drivers__gps.dir/devices/src/emlid_reach.cpp.o
+[ 93%] Building CXX object src/modules/attitude_estimator_q/CMakeFiles/modules__attitude_estimator_q.dir/attitude_estimator_q_main.cpp.o
+[ 93%] Building CXX object src/drivers/gps/CMakeFiles/drivers__gps.dir/devices/src/femtomes.cpp.o
+[ 93%] Building CXX object src/drivers/gps/CMakeFiles/drivers__gps.dir/devices/src/nmea.cpp.o
+[ 93%] Building CXX object src/drivers/gps/CMakeFiles/drivers__gps.dir/devices/src/unicore.cpp.o
+[ 93%] Building CXX object src/modules/airspeed_selector/CMakeFiles/modules__airspeed_selector.dir/AirspeedValidator.cpp.o
+[ 93%] Building CXX object src/drivers/gps/CMakeFiles/drivers__gps.dir/devices/src/rtcm.cpp.o
+[ 93%] Building CXX object src/drivers/gps/CMakeFiles/drivers__gps.dir/devices/src/crc.cpp.o
+[ 93%] Linking CXX static library libmodules__attitude_estimator_q.a
+[ 93%] Linking CXX static library libmodules__airspeed_selector.a
+[ 93%] Building CXX object src/modules/camera_feedback/CMakeFiles/modules__camera_feedback.dir/CameraFeedback.cpp.o
+[ 94%] Linking CXX static library libdrivers__gps.a
+[ 94%] Built target modules__attitude_estimator_q
+[ 94%] Built target modules__airspeed_selector
+[ 94%] Building CXX object src/modules/commander/CMakeFiles/modules__commander.dir/airspeed_calibration.cpp.o
+[ 94%] Built target drivers__gps
+[ 94%] Building CXX object src/modules/control_allocator/CMakeFiles/modules__control_allocator.dir/ControlAllocator.cpp.o
+[ 94%] Building CXX object src/modules/dataman/CMakeFiles/modules__dataman.dir/dataman.cpp.o
+[ 94%] Linking CXX static library libmodules__camera_feedback.a
+[ 95%] Building CXX object src/modules/commander/CMakeFiles/modules__commander.dir/mag_calibration.cpp.o
+[ 95%] Linking CXX static library libmodules__dataman.a
+[ 95%] Built target modules__camera_feedback
+[ 95%] Building CXX object src/modules/ekf2/CMakeFiles/modules__ekf2.dir/EKF/control.cpp.o
+[ 95%] Built target modules__dataman
+[ 95%] Building CXX object src/modules/events/CMakeFiles/modules__events.dir/rc_loss_alarm.cpp.o
+[ 95%] Building CXX object src/modules/events/CMakeFiles/modules__events.dir/send_event.cpp.o
+[ 95%] Building CXX object src/modules/ekf2/CMakeFiles/modules__ekf2.dir/EKF/covariance.cpp.o
+[ 95%] Building CXX object src/modules/control_allocator/CMakeFiles/modules__control_allocator.dir/ActuatorGroupPreflightCheck.cpp.o
+[ 95%] Building CXX object src/modules/events/CMakeFiles/modules__events.dir/set_leds.cpp.o
+[ 95%] Linking CXX static library libmodules__control_allocator.a
+[ 95%] Building CXX object src/modules/commander/CMakeFiles/modules__commander.dir/accelerometer_calibration.cpp.o
+[ 95%] Building CXX object src/modules/events/CMakeFiles/modules__events.dir/status_display.cpp.o
+[ 95%] Built target modules__control_allocator
+[ 95%] Building CXX object src/modules/ekf2/CMakeFiles/modules__ekf2.dir/EKF/ekf.cpp.o
+[ 95%] Linking CXX static library libmodules__events.a
+[ 95%] Built target modules__events
+[ 95%] Building CXX object src/lib/cdev/test/CMakeFiles/lib__cdev__test__cdev_test.dir/cdevtest_example.cpp.o
+[ 95%] Building CXX object src/modules/commander/CMakeFiles/modules__commander.dir/baro_calibration.cpp.o
+[ 95%] Building CXX object src/lib/cdev/test/CMakeFiles/lib__cdev__test__cdev_test.dir/cdevtest_main.cpp.o
+[ 95%] Building CXX object src/lib/cdev/test/CMakeFiles/lib__cdev__test__cdev_test.dir/cdevtest_start.cpp.o
+[ 95%] Linking CXX static library liblib__cdev__test__cdev_test.a
+[ 95%] Building CXX object src/modules/commander/CMakeFiles/modules__commander.dir/calibration_routines.cpp.o
+[ 95%] Built target lib__cdev__test__cdev_test
+[ 95%] Building CXX object src/modules/ekf2/CMakeFiles/modules__ekf2.dir/EKF/ekf_helper.cpp.o
+[ 95%] Building CXX object src/lib/controllib/controllib_test/CMakeFiles/lib__controllib__controllib_test.dir/controllib_test_main.cpp.o
+[ 95%] Building CXX object src/modules/ekf2/CMakeFiles/modules__ekf2.dir/EKF/estimator_interface.cpp.o
+[ 95%] Building CXX object src/modules/commander/CMakeFiles/modules__commander.dir/Commander.cpp.o
+[ 95%] Linking CXX static library liblib__controllib__controllib_test.a
+[ 95%] Built target lib__controllib__controllib_test
+[ 95%] Building CXX object src/modules/ekf2/CMakeFiles/modules__ekf2.dir/EKF/height_control.cpp.o
+[ 95%] Building CXX object src/modules/commander/CMakeFiles/modules__commander.dir/commander_helper.cpp.o
+[ 95%] Building CXX object src/modules/ekf2/CMakeFiles/modules__ekf2.dir/EKF/velocity_fusion.cpp.o
+[ 95%] Building CXX object src/modules/ekf2/CMakeFiles/modules__ekf2.dir/EKF/position_fusion.cpp.o
+[ 95%] Building CXX object src/modules/commander/CMakeFiles/modules__commander.dir/esc_calibration.cpp.o
+[ 95%] Building CXX object src/modules/ekf2/CMakeFiles/modules__ekf2.dir/EKF/yaw_fusion.cpp.o
+[ 95%] Building CXX object src/modules/ekf2/CMakeFiles/modules__ekf2.dir/EKF/imu_down_sampler/imu_down_sampler.cpp.o
+[ 95%] Building CXX object src/modules/commander/CMakeFiles/modules__commander.dir/factory_calibration_storage.cpp.o
+[ 95%] Building CXX object src/modules/commander/CMakeFiles/modules__commander.dir/gyro_calibration.cpp.o
+[ 97%] Building CXX object src/modules/ekf2/CMakeFiles/modules__ekf2.dir/EKF/aid_sources/fake_height_control.cpp.o
+[ 97%] Building CXX object src/modules/commander/CMakeFiles/modules__commander.dir/HomePosition.cpp.o
+[ 97%] Building CXX object src/modules/ekf2/CMakeFiles/modules__ekf2.dir/EKF/aid_sources/fake_pos_control.cpp.o
+[ 97%] Building CXX object src/modules/commander/CMakeFiles/modules__commander.dir/ModeManagement.cpp.o
+[ 97%] Building C object src/modules/mavlink/CMakeFiles/modules__mavlink.dir/mavlink.c.o
+[ 97%] Building CXX object src/modules/ekf2/CMakeFiles/modules__ekf2.dir/EKF/aid_sources/ZeroGyroUpdate.cpp.o
+[ 97%] Building CXX object src/modules/commander/CMakeFiles/modules__commander.dir/level_calibration.cpp.o
+[ 97%] Building CXX object src/modules/mavlink/CMakeFiles/modules__mavlink.dir/mavlink_command_sender.cpp.o
+[ 97%] Building CXX object src/modules/commander/CMakeFiles/modules__commander.dir/lm_fit.cpp.o
+[ 97%] Building CXX object src/modules/ekf2/CMakeFiles/modules__ekf2.dir/EKF/aid_sources/ZeroVelocityUpdate.cpp.o
+[ 97%] Building CXX object src/modules/commander/CMakeFiles/modules__commander.dir/rc_calibration.cpp.o
+[ 97%] Building CXX object src/modules/ekf2/CMakeFiles/modules__ekf2.dir/EKF/aid_sources/airspeed/airspeed_fusion.cpp.o
+[ 97%] Building CXX object src/modules/mavlink/CMakeFiles/modules__mavlink.dir/mavlink_events.cpp.o
+[ 97%] Building CXX object src/modules/commander/CMakeFiles/modules__commander.dir/Safety.cpp.o
+[ 97%] Building CXX object src/modules/mavlink/CMakeFiles/modules__mavlink.dir/mavlink_ftp.cpp.o
+[ 97%] Building CXX object src/modules/commander/CMakeFiles/modules__commander.dir/UserModeIntention.cpp.o
+[ 97%] Building CXX object src/modules/ekf2/CMakeFiles/modules__ekf2.dir/EKF/aid_sources/aux_global_position/aux_global_position.cpp.o
+[ 97%] Building CXX object src/modules/commander/CMakeFiles/modules__commander.dir/worker_thread.cpp.o
+[ 97%] Linking CXX static library libmodules__commander.a
+[ 97%] Building CXX object src/modules/ekf2/CMakeFiles/modules__ekf2.dir/EKF/aid_sources/aux_global_position/aux_global_position_control.cpp.o
+[ 97%] Built target modules__commander
+[ 97%] Building CXX object src/modules/mavlink/CMakeFiles/modules__mavlink.dir/mavlink_ftp_param.cpp.o
+[ 97%] Building CXX object src/modules/mavlink/CMakeFiles/modules__mavlink.dir/mavlink_log_handler.cpp.o
+[ 97%] Building CXX object src/modules/mavlink/CMakeFiles/modules__mavlink.dir/mavlink_main.cpp.o
+[ 97%] Building CXX object src/modules/ekf2/CMakeFiles/modules__ekf2.dir/EKF/aid_sources/auxvel/auxvel_fusion.cpp.o
+[ 97%] Building CXX object src/modules/mavlink/CMakeFiles/modules__mavlink.dir/mavlink_messages.cpp.o
+[ 97%] Building CXX object src/modules/ekf2/CMakeFiles/modules__ekf2.dir/EKF/aid_sources/barometer/baro_height_control.cpp.o
+[ 97%] Building CXX object src/modules/ekf2/CMakeFiles/modules__ekf2.dir/EKF/aid_sources/drag/drag_fusion.cpp.o
+[ 97%] Building CXX object src/modules/mavlink/CMakeFiles/modules__mavlink.dir/mavlink_mission.cpp.o
+[ 97%] Building CXX object src/modules/ekf2/CMakeFiles/modules__ekf2.dir/EKF/aid_sources/external_vision/ev_control.cpp.o
+[ 97%] Building CXX object src/modules/mavlink/CMakeFiles/modules__mavlink.dir/mavlink_parameters.cpp.o
+[ 97%] Building CXX object src/modules/ekf2/CMakeFiles/modules__ekf2.dir/EKF/aid_sources/external_vision/ev_height_control.cpp.o
+[ 97%] Building CXX object src/modules/ekf2/CMakeFiles/modules__ekf2.dir/EKF/aid_sources/external_vision/ev_pos_control.cpp.o
+[ 97%] Building CXX object src/modules/ekf2/CMakeFiles/modules__ekf2.dir/EKF/aid_sources/external_vision/ev_vel_control.cpp.o
+[ 97%] Building CXX object src/modules/ekf2/CMakeFiles/modules__ekf2.dir/EKF/aid_sources/external_vision/ev_yaw_control.cpp.o
+[ 97%] Building CXX object src/modules/mavlink/CMakeFiles/modules__mavlink.dir/mavlink_rate_limiter.cpp.o
+[ 97%] Building CXX object src/modules/ekf2/CMakeFiles/modules__ekf2.dir/EKF/aid_sources/gnss/gnss_height_control.cpp.o
+[ 97%] Building CXX object src/modules/mavlink/CMakeFiles/modules__mavlink.dir/mavlink_receiver.cpp.o
+[ 97%] Building CXX object src/modules/ekf2/CMakeFiles/modules__ekf2.dir/EKF/aid_sources/gnss/gps_control.cpp.o
+[ 97%] Building CXX object src/modules/mavlink/CMakeFiles/modules__mavlink.dir/mavlink_shell.cpp.o
+[ 97%] Building CXX object src/modules/ekf2/CMakeFiles/modules__ekf2.dir/EKF/aid_sources/gnss/gnss_yaw_control.cpp.o
+[ 97%] Building CXX object src/modules/mavlink/CMakeFiles/modules__mavlink.dir/mavlink_simple_analyzer.cpp.o
+[ 97%] Building CXX object src/modules/ekf2/CMakeFiles/modules__ekf2.dir/EKF/aid_sources/gravity/gravity_fusion.cpp.o
+[ 97%] Building CXX object src/modules/ekf2/CMakeFiles/modules__ekf2.dir/EKF/aid_sources/magnetometer/mag_control.cpp.o
+[ 97%] Building CXX object src/modules/mavlink/CMakeFiles/modules__mavlink.dir/mavlink_stream.cpp.o
+[ 97%] Building CXX object src/modules/mavlink/CMakeFiles/modules__mavlink.dir/mavlink_timesync.cpp.o
+[ 97%] Building CXX object src/modules/mavlink/CMakeFiles/modules__mavlink.dir/mavlink_ulog.cpp.o
+[ 97%] Building CXX object src/modules/ekf2/CMakeFiles/modules__ekf2.dir/EKF/aid_sources/magnetometer/mag_fusion.cpp.o
+[ 97%] Building CXX object src/modules/mavlink/CMakeFiles/modules__mavlink.dir/mavlink_sign_control.cpp.o
+[ 97%] Building CXX object src/modules/ekf2/CMakeFiles/modules__ekf2.dir/EKF/aid_sources/optical_flow/optical_flow.cpp.o
+[ 97%] Building CXX object src/modules/ekf2/CMakeFiles/modules__ekf2.dir/EKF/aid_sources/optical_flow/optical_flow_control.cpp.o
+[ 97%] Building CXX object src/modules/mavlink/CMakeFiles/modules__mavlink.dir/MavlinkStatustextHandler.cpp.o
+[ 97%] Building CXX object src/modules/ekf2/CMakeFiles/modules__ekf2.dir/EKF/aid_sources/optical_flow/optical_flow_fusion.cpp.o
+[ 97%] Building CXX object src/modules/ekf2/CMakeFiles/modules__ekf2.dir/EKF/aid_sources/range_finder/range_finder_consistency_check.cpp.o
+[ 97%] Building CXX object src/modules/ekf2/CMakeFiles/modules__ekf2.dir/EKF/aid_sources/range_finder/range_height_control.cpp.o
+[ 97%] Building CXX object src/modules/ekf2/CMakeFiles/modules__ekf2.dir/EKF/aid_sources/range_finder/range_height_fusion.cpp.o
+[ 97%] Building CXX object src/modules/mavlink/CMakeFiles/modules__mavlink.dir/open_drone_id_translations.cpp.o
+[ 97%] Building CXX object src/modules/ekf2/CMakeFiles/modules__ekf2.dir/EKF/aid_sources/range_finder/sensor_range_finder.cpp.o
+[ 97%] Building CXX object src/modules/ekf2/CMakeFiles/modules__ekf2.dir/EKF/aid_sources/ranging_beacon/ranging_beacon_control.cpp.o
+[ 97%] Building CXX object src/modules/mavlink/CMakeFiles/modules__mavlink.dir/tune_publisher.cpp.o
+[ 97%] Building CXX object src/modules/ekf2/CMakeFiles/modules__ekf2.dir/EKF/aid_sources/sideslip/sideslip_fusion.cpp.o
+[ 97%] Building CXX object src/modules/ekf2/CMakeFiles/modules__ekf2.dir/EKF/terrain_control.cpp.o
+[ 98%] Linking CXX static library libmodules__mavlink.a
+[ 98%] Building CXX object src/modules/ekf2/CMakeFiles/modules__ekf2.dir/EKF/wind.cpp.o
+[ 98%] Building CXX object src/modules/ekf2/CMakeFiles/modules__ekf2.dir/EKF2.cpp.o
+[ 98%] Building CXX object src/modules/ekf2/CMakeFiles/modules__ekf2.dir/EKF2Selector.cpp.o
+[ 98%] Built target modules__mavlink
+[100%] Linking CXX static library libmodules__ekf2.a
+[100%] Built target modules__ekf2
+[100%] Building CXX object platforms/posix/CMakeFiles/mavlink_fuzz_tests.dir/apps.cpp.o
+[100%] Building CXX object platforms/posix/CMakeFiles/px4.dir/src/px4/common/main.cpp.o
+[100%] Building CXX object platforms/posix/CMakeFiles/mavlink_fuzz_tests.dir/src/px4/common/mavlink_fuzz_tests.cpp.o
+[100%] Building CXX object platforms/posix/CMakeFiles/px4.dir/apps.cpp.o
+[100%] Linking CXX executable ../../bin/px4
+[100%] Built target px4
+[100%] Building CXX object src/examples/dyn_hello/CMakeFiles/examples__dyn_hello.dir/hello.cpp.o
+[100%] Linking CXX shared library examples__dyn_hello.px4mod
+[100%] Built target examples__dyn_hello
+[100%] Linking CXX executable ../../mavlink_fuzz_tests
+[100%] Built target mavlink_fuzz_tests
+[100%] Running tests
+Test project /Users/xingyiz/va-workflow/px4-security-research/PX4-Autopilot-main-test/build/px4_sitl_test
+Connected to MAKE jobserver
+No tests were found!!!
+[100%] Built target test_results

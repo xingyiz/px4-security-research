@@ -1,0 +1,29 @@
+PX4 Zenoh truncated-CDR proof
+Date: 2026-12-04
+Runtime source pin: b5f21ea520eb7bc96882e40c312f8207e469fb03
+Current statically reconciled pins:
+  main: 903f2339a7268d72a83e2f2c02ed326d13d7b4b0
+  release/1.18: 7ce5d79cc96c507d88815bfb5b2711f6a35fe29e
+
+Zenoh key:
+  0/fmu/in/vehicle_command/px4_msgs::msg::dds_::VehicleCommand_/RIHS01_a07943e29fe6ea453b6e125290d969ccc29647412b2049aeeeb5347de2f36d29
+
+Baseline full fixed-size payload:
+  bytes: 00 01 00 00 followed by 64 zero bytes
+  observed vehicle_command timestamp: 403006798997
+
+Truncated payload:
+  bytes: 00 01 00 00
+  observed new vehicle_command timestamp: 403641897530
+  decoded fields were zero
+  no AddressSanitizer abort occurred
+
+Result:
+  The four-byte CDR encapsulation alone was accepted and published as a complete
+  vehicle_command. uorb_subscriber.hpp checks only len >= 4, then dds_stream_read()
+  reads a fixed-size topic without validating the remaining payload length.
+
+Scope note:
+  A peer that can publish on the Zenoh network can already send a complete
+  vehicle_command or actuator setpoint by design. This is a parser hardening bug,
+  not an additional control-boundary bypass under PX4 SECURITY_SCOPE.md.

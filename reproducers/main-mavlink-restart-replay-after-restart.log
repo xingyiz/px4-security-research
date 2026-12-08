@@ -1,0 +1,30 @@
+[.] Sanitizer coverage enabled. Counter map size: 141408, Cmp map size: 262144
+Note: Google Test filter = MavlinkSigningTest.CapturedSignedParameterSetReplaysAfterRestart
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from MavlinkSigningTest
+[ RUN      ] MavlinkSigningTest.CapturedSignedParameterSetReplaysAfterRestart
+
+______  __   __    ___ 
+| ___ \ \ \ / /   /   |
+| |_/ /  \ V /   / /| |
+|  __/   /   \  / /_| |
+| |     / /^\ \ \___  |
+\_|     \/   \/     |_/
+
+px4 starting.
+
+ERROR [param] importing failed (-1)
+INFO  [dataman] data manager file './fs/dataman' size is 1208528 bytes
+INFO  [mavlink] mode: Normal, data rate: 4000000 B/s on udp port 14514 remote port 14513
+INFO  [mavlink] MAVLink only on localhost (set param MAV_{i}_BROADCAST = 1 to enable network)
+INFO  [mavlink] partner IP: 127.0.0.1
+INFO  [mavlink] waiting for instances to stop
+.INFO  [mavlink] exiting channel 0
+INFO  [mavlink] all instances stopped
+[       OK ] MavlinkSigningTest.CapturedSignedParameterSetReplaysAfterRestart (39 ms)
+[----------] 1 test from MavlinkSigningTest (39 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (39 ms total)
+[  PASSED  ] 1 test.

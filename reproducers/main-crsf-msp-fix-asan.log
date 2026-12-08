@@ -1,0 +1,19 @@
+[.] Sanitizer coverage enabled. Counter map size: 51082, Cmp map size: 262144
+[==========] Running 5 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 5 tests from CrsfParserContractTest
+[ RUN      ] CrsfParserContractTest.TruncatedVariableLengthFramesAreRejected
+[       OK ] CrsfParserContractTest.TruncatedVariableLengthFramesAreRejected (0 ms)
+[ RUN      ] CrsfParserContractTest.MinimumVariableLengthFramesAreAccepted
+[       OK ] CrsfParserContractTest.MinimumVariableLengthFramesAreAccepted (0 ms)
+[ RUN      ] CrsfParserContractTest.VariableLengthFramesAcceptTrailingFields
+[       OK ] CrsfParserContractTest.VariableLengthFramesAcceptTrailingFields (0 ms)
+[ RUN      ] CrsfParserContractTest.ParserRecoversAfterTruncatedKnownFrame
+[       OK ] CrsfParserContractTest.ParserRecoversAfterTruncatedKnownFrame (0 ms)
+[ RUN      ] CrsfParserContractTest.TruncatedMspWriteDoesNotReuseStalePayload
+[       OK ] CrsfParserContractTest.TruncatedMspWriteDoesNotReuseStalePayload (0 ms)
+[----------] 5 tests from CrsfParserContractTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 5 tests from 1 test suite ran. (0 ms total)
+[  PASSED  ] 5 tests.

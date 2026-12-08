@@ -1,0 +1,29 @@
+PX4 MAVLink UDP peer-latch proof
+Date: 2026-12-04
+Runtime source pin: b5f21ea520eb7bc96882e40c312f8207e469fb03
+Current statically reconciled pins:
+  main: 903f2339a7268d72a83e2f2c02ed326d13d7b4b0
+  release/1.18: 7ce5d79cc96c507d88815bfb5b2711f6a35fe29e
+
+PX4 startup:
+  mavlink start -u 14666 -o 14667 -m onboard -r 10000
+
+Initial peer claim:
+  source UDP port 14668 sent one non-MAVLink byte: 00
+  source port 14668 received a 27-byte PX4 MAVLink frame from 127.0.0.1:14666
+  first 12 bytes: fd0f00004f01016f00000000
+
+Replacement after timeout:
+  waited 3.2 seconds
+  source UDP port 14669 sent one non-MAVLink byte: ff
+  source port 14669 received a 16-byte PX4 MAVLink frame from 127.0.0.1:14666
+  first 12 bytes: fd040000f001012a00000000
+
+PX4 runtime log:
+  INFO  [mavlink] partner IP: 127.0.0.1
+  INFO  [mavlink] new partner IP: 127.0.0.1:14669
+
+Result:
+  A one-byte datagram that is not a MAVLink frame selects the initial outbound peer.
+  After CLIENT_SOURCE_TIMEOUT, another one-byte invalid datagram replaces it.
+  No valid frame, CRC, or MAVLink signature was required.

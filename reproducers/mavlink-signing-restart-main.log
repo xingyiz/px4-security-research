@@ -1,0 +1,3 @@
+live duplicate: rejected as replay
+same frame after restart with stale persisted timestamp: accepted
+frame older than persisted replay window: rejected

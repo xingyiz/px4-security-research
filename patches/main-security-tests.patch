@@ -1,0 +1,593 @@
+diff --git a/platforms/posix/CMakeLists.txt b/platforms/posix/CMakeLists.txt
+index 4263aa2354..f7986e801c 100644
+--- a/platforms/posix/CMakeLists.txt
++++ b/platforms/posix/CMakeLists.txt
+@@ -35,6 +35,7 @@ if (BUILD_TESTING AND TARGET fuzztest::fuzztest)
+ 	# Build mavlink fuzz tests. These run other modules and thus cannot be a functional/unit test
+ 	add_executable(mavlink_fuzz_tests EXCLUDE_FROM_ALL
+ 		src/px4/common/mavlink_fuzz_tests.cpp
++		src/px4/common/mavlink_signing_security_tests.cpp
+ 		apps.cpp
+ 	)
+ 	set_target_properties(mavlink_fuzz_tests PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${PX4_BINARY_DIR}")
+diff --git a/platforms/posix/src/px4/common/mavlink_fuzz_tests.cpp b/platforms/posix/src/px4/common/mavlink_fuzz_tests.cpp
+index 13e221694d..1d3cec8196 100644
+--- a/platforms/posix/src/px4/common/mavlink_fuzz_tests.cpp
++++ b/platforms/posix/src/px4/common/mavlink_fuzz_tests.cpp
+@@ -76,7 +76,7 @@ public:
+ 		pxh.process_line("mc_pos_control start", true);
+ 		pxh.process_line("land_detector start multicopter", true);
+ 		pxh.process_line("logger start", true);
+-		pxh.process_line("mavlink start -x -o 14513 -u 14514 -r 4000000", true);
++		pxh.process_line("mavlink start -x -n lo -o 14513 -u 14514 -r 4000000", true);
+ 		pxh.process_line("mavlink boot_complete", true);
+ 
+ 		_socket_fd = socket(AF_INET, SOCK_DGRAM, 0);
+@@ -109,6 +109,12 @@ public:
+ 	{
+ 		sendMavlink(data.data(), data.size());
+ 	}
++
++	void runRawDatagram(std::vector<uint8_t> data)
++	{
++		constexpr size_t max_datagram_size = 1600;
++		sendDatagram(data.data(), std::min(data.size(), max_datagram_size));
++	}
+ private:
+ 	void sendMavlink(const uint8_t *data, const size_t size)
+ 	{
+@@ -126,16 +132,20 @@ private:
+ 
+ 			const ssize_t buffer_len = mavlink_msg_to_send_buffer(buffer, &message);
+ 
+-			sockaddr_in dest_addr {};
+-			dest_addr.sin_family = AF_INET;
+-
+-			inet_pton(AF_INET, "127.0.0.1", &dest_addr.sin_addr.s_addr);
+-			dest_addr.sin_port = htons(14514);
++			sendDatagram(buffer, buffer_len);
++		}
++	}
+ 
+-			if (sendto(_socket_fd, buffer, buffer_len, 0, reinterpret_cast<sockaddr *>(&dest_addr),
+-				   sizeof(dest_addr)) != buffer_len) {
+-				PX4_ERR("sendto error: %s", strerror(errno));
+-			}
++	void sendDatagram(const uint8_t *data, const size_t size)
++	{
++		sockaddr_in dest_addr {};
++		dest_addr.sin_family = AF_INET;
++		inet_pton(AF_INET, "127.0.0.1", &dest_addr.sin_addr.s_addr);
++		dest_addr.sin_port = htons(14514);
++
++		if (sendto(_socket_fd, data, size, 0, reinterpret_cast<sockaddr *>(&dest_addr), sizeof(dest_addr))
++		    != static_cast<ssize_t>(size)) {
++			PX4_ERR("sendto error: %s", strerror(errno));
+ 		}
+ 	}
+ 
+@@ -144,3 +154,4 @@ private:
+ };
+ 
+ FUZZ_TEST_F(MavlinkFuzzTest, run);
++FUZZ_TEST_F(MavlinkFuzzTest, runRawDatagram);
+diff --git a/platforms/posix/src/px4/common/mavlink_signing_security_tests.cpp b/platforms/posix/src/px4/common/mavlink_signing_security_tests.cpp
+new file mode 100644
+index 0000000000..f6da5b940c
+--- /dev/null
++++ b/platforms/posix/src/px4/common/mavlink_signing_security_tests.cpp
+@@ -0,0 +1,514 @@
++/****************************************************************************
++ *
++ *   Copyright (c) 2026 PX4 Development Team. All rights reserved.
++ *
++ * Redistribution and use in source and binary forms, with or without
++ * modification, are permitted provided that the following conditions
++ * are met:
++ *
++ * 1. Redistributions of source code must retain the above copyright
++ *    notice, this list of conditions and the following disclaimer.
++ * 2. Redistributions in binary form must reproduce the above copyright
++ *    notice, this list of conditions and the following disclaimer in
++ *    the documentation and/or other materials provided with the
++ *    distribution.
++ * 3. Neither the name PX4 nor the names of its contributors may be
++ *    used to endorse or promote products derived from this software
++ *    without specific prior written permission.
++ *
++ * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
++ * "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
++ * LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS
++ * FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE
++ * COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT,
++ * INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING,
++ * BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS
++ * OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED
++ * AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT
++ * LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY
++ * WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY
++ * OF SUCH DAMAGE.
++ *
++ ****************************************************************************/
++
++#define MODULE_NAME "mavlink_signing_security_tests"
++
++#include <gtest/gtest.h>
++
++#include <px4_platform_common/init.h>
++#include <px4_platform_common/posix.h>
++#include "px4_daemon/pxh.h"
++#include <common/mavlink.h>
++#include <parameters/param.h>
++#include <uORB/Subscription.hpp>
++#include <uORB/topics/vehicle_status.h>
++#include <uORB/topics/radio_status.h>
++
++#include <array>
++#include <cerrno>
++#include <cmath>
++#include <cstdint>
++#include <cstring>
++#include <fcntl.h>
++#include <sys/stat.h>
++#include <unistd.h>
++
++#include <netinet/in.h>
++#include <arpa/inet.h>
++
++namespace px4
++{
++void init_once();
++}
++
++namespace
++{
++
++constexpr uint16_t PX4_UDP_PORT = 14514;
++constexpr uint16_t GCS_UDP_PORT = 14513;
++constexpr size_t SIGNING_KEY_LENGTH = 32;
++constexpr hrt_abstime MILLISECOND = 1000;
++constexpr hrt_abstime SECOND = 1000000;
++
++bool write_signing_key(const std::array<uint8_t, SIGNING_KEY_LENGTH> &key, uint64_t timestamp)
++{
++	if (mkdir("fs", 0700) != 0 && errno != EEXIST) {
++		return false;
++	}
++
++	if (mkdir("fs/mavlink", 0700) != 0 && errno != EEXIST) {
++		return false;
++	}
++
++	const int fd = open("fs/mavlink/mavlink-signing-key.bin", O_CREAT | O_WRONLY | O_TRUNC, 0600);
++
++	if (fd < 0) {
++		return false;
++	}
++
++	const bool success = write(fd, key.data(), key.size()) == static_cast<ssize_t>(key.size())
++			     && write(fd, &timestamp, sizeof(timestamp)) == static_cast<ssize_t>(sizeof(timestamp));
++	close(fd);
++	return success;
++}
++
++int create_gcs_socket()
++{
++	const int fd = socket(AF_INET, SOCK_DGRAM, 0);
++
++	if (fd < 0) {
++		return -1;
++	}
++
++	sockaddr_in address {};
++	address.sin_family = AF_INET;
++	address.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
++	address.sin_port = htons(GCS_UDP_PORT);
++
++	if (bind(fd, reinterpret_cast<sockaddr *>(&address), sizeof(address)) != 0) {
++		close(fd);
++		return -1;
++	}
++
++	return fd;
++}
++
++bool send_to_px4(int fd, const uint8_t *data, size_t size)
++{
++	sockaddr_in destination {};
++	destination.sin_family = AF_INET;
++	destination.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
++	destination.sin_port = htons(PX4_UDP_PORT);
++	return sendto(fd, data, size, 0, reinterpret_cast<sockaddr *>(&destination), sizeof(destination))
++	       == static_cast<ssize_t>(size);
++}
++
++std::array<uint8_t, MAVLINK_MAX_PACKET_LEN> make_gcs_heartbeat(
++	const std::array<uint8_t, SIGNING_KEY_LENGTH> &key, uint64_t timestamp, bool sign, uint16_t &frame_length)
++{
++	mavlink_signing_t signing {};
++	memcpy(signing.secret_key, key.data(), key.size());
++	signing.flags = MAVLINK_SIGNING_FLAG_SIGN_OUTGOING;
++	signing.link_id = 42;
++	signing.timestamp = timestamp;
++
++	mavlink_status_t status {};
++	status.signing = sign ? &signing : nullptr;
++	mavlink_message_t message {};
++	mavlink_msg_heartbeat_pack_status(255, MAV_COMP_ID_MISSIONPLANNER, &status, &message, MAV_TYPE_GCS,
++					  MAV_AUTOPILOT_INVALID, 0, 0, MAV_STATE_ACTIVE);
++
++	std::array<uint8_t, MAVLINK_MAX_PACKET_LEN> frame {};
++	frame_length = mavlink_msg_to_send_buffer(frame.data(), &message);
++	return frame;
++}
++
++bool wait_for_gcs_connection_state(uORB::Subscription &subscription, bool connection_lost, hrt_abstime timeout)
++{
++	const hrt_abstime deadline = hrt_absolute_time() + timeout;
++
++	do {
++		vehicle_status_s status {};
++
++		if (subscription.copy(&status) && status.gcs_connection_lost == connection_lost) {
++			return true;
++		}
++
++		px4_usleep(20 * MILLISECOND);
++	} while (hrt_absolute_time() < deadline);
++
++	return false;
++}
++
++std::array<uint8_t, MAVLINK_MAX_PACKET_LEN> make_radio_status(uint8_t txbuf, uint16_t &frame_length)
++{
++	mavlink_status_t status {};
++	mavlink_message_t message {};
++	mavlink_msg_radio_status_pack_status(51, MAV_COMP_ID_TELEMETRY_RADIO, &status, &message,
++					     200, 200, txbuf, 0, 0, 0, 0);
++
++	std::array<uint8_t, MAVLINK_MAX_PACKET_LEN> frame {};
++	frame_length = mavlink_msg_to_send_buffer(frame.data(), &message);
++	return frame;
++}
++
++std::array<uint8_t, MAVLINK_MAX_PACKET_LEN> make_param_request_list(
++	const std::array<uint8_t, SIGNING_KEY_LENGTH> &key, uint64_t timestamp, uint16_t &frame_length)
++{
++	mavlink_signing_t signing {};
++	memcpy(signing.secret_key, key.data(), key.size());
++	signing.flags = MAVLINK_SIGNING_FLAG_SIGN_OUTGOING;
++	signing.link_id = 42;
++	signing.timestamp = timestamp;
++
++	mavlink_status_t status {};
++	status.signing = &signing;
++	mavlink_message_t message {};
++	mavlink_msg_param_request_list_pack_status(255, MAV_COMP_ID_MISSIONPLANNER, &status, &message,
++			1, MAV_COMP_ID_AUTOPILOT1);
++
++	std::array<uint8_t, MAVLINK_MAX_PACKET_LEN> frame {};
++	frame_length = mavlink_msg_to_send_buffer(frame.data(), &message);
++	return frame;
++}
++
++bool wait_for_radio_txbuf(uORB::Subscription &subscription, uint8_t txbuf, hrt_abstime timeout)
++{
++	const hrt_abstime deadline = hrt_absolute_time() + timeout;
++
++	do {
++		radio_status_s status {};
++
++		if (subscription.copy(&status) && status.txbuf == txbuf) {
++			return true;
++		}
++
++		px4_usleep(20 * MILLISECOND);
++	} while (hrt_absolute_time() < deadline);
++
++	return false;
++}
++
++unsigned count_received_messages(int fd, uint32_t message_id, hrt_abstime timeout)
++{
++	const hrt_abstime deadline = hrt_absolute_time() + timeout;
++	mavlink_message_t message {};
++	mavlink_status_t status {};
++	unsigned count = 0;
++
++	do {
++		uint8_t datagram[2048];
++		const ssize_t bytes_read = recv(fd, datagram, sizeof(datagram), MSG_DONTWAIT);
++
++		if (bytes_read > 0) {
++			for (ssize_t i = 0; i < bytes_read; ++i) {
++				if (mavlink_parse_char(MAVLINK_COMM_3, datagram[i], &message, &status) == MAVLINK_FRAMING_OK
++				    && message.msgid == message_id) {
++					++count;
++				}
++			}
++		}
++
++		px4_usleep(10 * MILLISECOND);
++	} while (hrt_absolute_time() < deadline);
++
++	return count;
++}
++
++std::array<uint8_t, MAVLINK_MAX_PACKET_LEN> make_signed_param_set(
++	const std::array<uint8_t, SIGNING_KEY_LENGTH> &key, uint64_t timestamp, int32_t value, uint16_t &frame_length)
++{
++	mavlink_signing_t signing {};
++	memcpy(signing.secret_key, key.data(), key.size());
++	signing.flags = MAVLINK_SIGNING_FLAG_SIGN_OUTGOING;
++	signing.link_id = 42;
++	signing.timestamp = timestamp;
++
++	mavlink_status_t status {};
++	status.signing = &signing;
++	mavlink_message_t message {};
++	char param_id[MAVLINK_MSG_PARAM_SET_FIELD_PARAM_ID_LEN] {};
++	strncpy(param_id, "COM_DL_LOSS_T", sizeof(param_id));
++	float encoded_value = NAN;
++	memcpy(&encoded_value, &value, sizeof(value));
++	mavlink_msg_param_set_pack_status(255, MAV_COMP_ID_MISSIONPLANNER, &status, &message,
++					 1, MAV_COMP_ID_AUTOPILOT1, param_id, encoded_value, MAV_PARAM_TYPE_INT32);
++
++	std::array<uint8_t, MAVLINK_MAX_PACKET_LEN> frame {};
++	frame_length = mavlink_msg_to_send_buffer(frame.data(), &message);
++	return frame;
++}
++
++bool set_int_param(const char *name, int32_t value)
++{
++	const param_t parameter = param_find(name);
++	return parameter != PARAM_INVALID && param_set(parameter, &value) == PX4_OK;
++}
++
++bool wait_for_int_param(const char *name, int32_t expected, hrt_abstime timeout)
++{
++	const param_t parameter = param_find(name);
++
++	if (parameter == PARAM_INVALID) {
++		return false;
++	}
++
++	const hrt_abstime deadline = hrt_absolute_time() + timeout;
++
++	do {
++		int32_t value = 0;
++
++		if (param_get(parameter, &value) == PX4_OK && value == expected) {
++			return true;
++		}
++
++		px4_usleep(20 * MILLISECOND);
++	} while (hrt_absolute_time() < deadline);
++
++	return false;
++}
++
++bool read_persisted_signing_timestamp(uint64_t &timestamp)
++{
++	const int fd = open("fs/mavlink/mavlink-signing-key.bin", O_RDONLY);
++
++	if (fd < 0 || lseek(fd, SIGNING_KEY_LENGTH, SEEK_SET) != SIGNING_KEY_LENGTH) {
++		if (fd >= 0) {
++			close(fd);
++		}
++
++		return false;
++	}
++
++	const bool success = read(fd, &timestamp, sizeof(timestamp)) == static_cast<ssize_t>(sizeof(timestamp));
++	close(fd);
++	return success;
++}
++
++} // namespace
++
++TEST(MavlinkSigningTest, UnsignedHeartbeatSuppressesDataLinkLoss)
++{
++	std::array<uint8_t, SIGNING_KEY_LENGTH> key {};
++
++	for (size_t i = 0; i < key.size(); ++i) {
++		key[i] = static_cast<uint8_t>(i + 1);
++	}
++
++	constexpr uint64_t initial_timestamp = 1000000;
++	ASSERT_TRUE(write_signing_key(key, initial_timestamp));
++
++	const int gcs_fd = create_gcs_socket();
++	ASSERT_GE(gcs_fd, 0);
++
++	px4::init_once();
++	px4::init(0, nullptr, "px4");
++	px4_daemon::Pxh pxh;
++	pxh.process_line("param load", true);
++	pxh.process_line("param set COM_DL_LOSS_T 1", true);
++	pxh.process_line("dataman start", true);
++	pxh.process_line("load_mon start", true);
++	pxh.process_line("commander start", true);
++	pxh.process_line("mavlink start -x -n lo -o 14513 -u 14514 -r 4000000", true);
++	pxh.process_line("mavlink boot_complete", true);
++
++	uORB::Subscription vehicle_status_sub{ORB_ID(vehicle_status)};
++	uint16_t signed_heartbeat_length = 0;
++	const auto signed_heartbeat = make_gcs_heartbeat(key, initial_timestamp + 1, true, signed_heartbeat_length);
++	bool gcs_connected = false;
++	const hrt_abstime connection_deadline = hrt_absolute_time() + 4 * SECOND;
++
++	do {
++		ASSERT_TRUE(send_to_px4(gcs_fd, signed_heartbeat.data(), signed_heartbeat_length));
++		gcs_connected = wait_for_gcs_connection_state(vehicle_status_sub, false, 100 * MILLISECOND);
++	} while (!gcs_connected && hrt_absolute_time() < connection_deadline);
++
++	ASSERT_TRUE(gcs_connected);
++
++	uint16_t unsigned_heartbeat_length = 0;
++	const auto unsigned_heartbeat = make_gcs_heartbeat(key, 0, false, unsigned_heartbeat_length);
++	const hrt_abstime attack_end = hrt_absolute_time() + 6 * SECOND;
++
++	do {
++		ASSERT_TRUE(send_to_px4(gcs_fd, unsigned_heartbeat.data(), unsigned_heartbeat_length));
++		px4_usleep(500 * MILLISECOND);
++	} while (hrt_absolute_time() < attack_end);
++
++	EXPECT_TRUE(wait_for_gcs_connection_state(vehicle_status_sub, false, 100 * MILLISECOND));
++	EXPECT_TRUE(wait_for_gcs_connection_state(vehicle_status_sub, true, 8 * SECOND));
++
++	pxh.process_line("mavlink stop-all", true);
++	close(gcs_fd);
++	unlink("fs/mavlink/mavlink-signing-key.bin");
++}
++
++TEST(MavlinkSigningTest, UnsignedRadioStatusBlocksSignedParameterStream)
++{
++	std::array<uint8_t, SIGNING_KEY_LENGTH> key {};
++
++	for (size_t i = 0; i < key.size(); ++i) {
++		key[i] = static_cast<uint8_t>(i + 1);
++	}
++
++	constexpr uint64_t initial_timestamp = 1000000;
++	ASSERT_TRUE(write_signing_key(key, initial_timestamp));
++
++	const int gcs_fd = create_gcs_socket();
++	ASSERT_GE(gcs_fd, 0);
++
++	px4::init_once();
++	px4::init(0, nullptr, "px4");
++	px4_daemon::Pxh pxh;
++	pxh.process_line("param load", true);
++	pxh.process_line("dataman start", true);
++	pxh.process_line("mavlink start -x -s -n lo -o 14513 -u 14514 -r 4000000", true);
++	pxh.process_line("mavlink boot_complete", true);
++
++	uint16_t frame_length = 0;
++	const auto signed_heartbeat = make_gcs_heartbeat(key, initial_timestamp + 1, true, frame_length);
++	ASSERT_TRUE(send_to_px4(gcs_fd, signed_heartbeat.data(), frame_length));
++
++	uORB::Subscription radio_status_sub{ORB_ID(radio_status)};
++	const auto low_radio_status = make_radio_status(0, frame_length);
++	bool low_status_accepted = false;
++	const hrt_abstime low_status_deadline = hrt_absolute_time() + 4 * SECOND;
++
++	do {
++		ASSERT_TRUE(send_to_px4(gcs_fd, low_radio_status.data(), frame_length));
++		low_status_accepted = wait_for_radio_txbuf(radio_status_sub, 0, 100 * MILLISECOND);
++	} while (!low_status_accepted && hrt_absolute_time() < low_status_deadline);
++
++	ASSERT_TRUE(low_status_accepted);
++
++	const auto signed_param_request = make_param_request_list(key, initial_timestamp + 2, frame_length);
++	ASSERT_TRUE(send_to_px4(gcs_fd, signed_param_request.data(), frame_length));
++	EXPECT_EQ(count_received_messages(gcs_fd, MAVLINK_MSG_ID_PARAM_VALUE, SECOND), 0u);
++
++	const auto recovered_radio_status = make_radio_status(100, frame_length);
++	bool recovered_status_accepted = false;
++	const hrt_abstime recovered_status_deadline = hrt_absolute_time() + SECOND;
++
++	do {
++		ASSERT_TRUE(send_to_px4(gcs_fd, recovered_radio_status.data(), frame_length));
++		recovered_status_accepted = wait_for_radio_txbuf(radio_status_sub, 100, 100 * MILLISECOND);
++	} while (!recovered_status_accepted && hrt_absolute_time() < recovered_status_deadline);
++
++	ASSERT_TRUE(recovered_status_accepted);
++	EXPECT_GT(count_received_messages(gcs_fd, MAVLINK_MSG_ID_PARAM_VALUE, 2 * SECOND), 0u);
++
++	pxh.process_line("mavlink stop-all", true);
++	close(gcs_fd);
++	unlink("fs/mavlink/mavlink-signing-key.bin");
++}
++
++TEST(MavlinkSigningTest, SignedParameterReplaySeed)
++{
++	unlink("fs/mavlink/mavlink-signing-key.bin");
++	std::array<uint8_t, SIGNING_KEY_LENGTH> key {};
++
++	for (size_t i = 0; i < key.size(); ++i) {
++		key[i] = static_cast<uint8_t>(i + 1);
++	}
++
++	constexpr uint64_t initial_timestamp = 1000000;
++	constexpr uint64_t captured_timestamp = initial_timestamp + 1000;
++	ASSERT_TRUE(write_signing_key(key, initial_timestamp));
++
++	const int gcs_fd = create_gcs_socket();
++	ASSERT_GE(gcs_fd, 0);
++
++	px4::init_once();
++	px4::init(0, nullptr, "px4");
++	px4_daemon::Pxh pxh;
++	pxh.process_line("param load", true);
++	ASSERT_TRUE(set_int_param("COM_DL_LOSS_T", 10));
++	pxh.process_line("dataman start", true);
++	pxh.process_line("mavlink start -x -n lo -o 14513 -u 14514 -r 4000000", true);
++	pxh.process_line("mavlink boot_complete", true);
++
++	uint16_t frame_length = 0;
++	const auto captured_param_set = make_signed_param_set(key, captured_timestamp, 7, frame_length);
++	bool accepted = false;
++	const hrt_abstime acceptance_deadline = hrt_absolute_time() + 4 * SECOND;
++
++	do {
++		ASSERT_TRUE(send_to_px4(gcs_fd, captured_param_set.data(), frame_length));
++		accepted = wait_for_int_param("COM_DL_LOSS_T", 7, 100 * MILLISECOND);
++	} while (!accepted && hrt_absolute_time() < acceptance_deadline);
++
++	ASSERT_TRUE(accepted);
++	ASSERT_TRUE(set_int_param("COM_DL_LOSS_T", 10));
++	ASSERT_TRUE(send_to_px4(gcs_fd, captured_param_set.data(), frame_length));
++	px4_usleep(500 * MILLISECOND);
++	EXPECT_TRUE(wait_for_int_param("COM_DL_LOSS_T", 10, 100 * MILLISECOND));
++
++	pxh.process_line("mavlink stop-all", true);
++	close(gcs_fd);
++
++	uint64_t persisted_timestamp = 0;
++	ASSERT_TRUE(read_persisted_signing_timestamp(persisted_timestamp));
++	EXPECT_EQ(persisted_timestamp, initial_timestamp);
++}
++
++TEST(MavlinkSigningTest, CapturedSignedParameterSetReplaysAfterRestart)
++{
++	std::array<uint8_t, SIGNING_KEY_LENGTH> key {};
++
++	for (size_t i = 0; i < key.size(); ++i) {
++		key[i] = static_cast<uint8_t>(i + 1);
++	}
++
++	constexpr uint64_t initial_timestamp = 1000000;
++	constexpr uint64_t captured_timestamp = initial_timestamp + 1000;
++	uint64_t persisted_timestamp = 0;
++	ASSERT_TRUE(read_persisted_signing_timestamp(persisted_timestamp));
++	ASSERT_EQ(persisted_timestamp, initial_timestamp);
++
++	const int gcs_fd = create_gcs_socket();
++	ASSERT_GE(gcs_fd, 0);
++
++	px4::init_once();
++	px4::init(0, nullptr, "px4");
++	px4_daemon::Pxh pxh;
++	pxh.process_line("param load", true);
++	ASSERT_TRUE(set_int_param("COM_DL_LOSS_T", 10));
++	pxh.process_line("dataman start", true);
++	pxh.process_line("mavlink start -x -n lo -o 14513 -u 14514 -r 4000000", true);
++	pxh.process_line("mavlink boot_complete", true);
++
++	uint16_t frame_length = 0;
++	const auto captured_param_set = make_signed_param_set(key, captured_timestamp, 7, frame_length);
++	bool replayed = false;
++	const hrt_abstime replay_deadline = hrt_absolute_time() + 4 * SECOND;
++
++	do {
++		ASSERT_TRUE(send_to_px4(gcs_fd, captured_param_set.data(), frame_length));
++		replayed = wait_for_int_param("COM_DL_LOSS_T", 7, 100 * MILLISECOND);
++	} while (!replayed && hrt_absolute_time() < replay_deadline);
++
++	EXPECT_TRUE(replayed);
++
++	pxh.process_line("mavlink stop-all", true);
++	close(gcs_fd);
++	unlink("fs/mavlink/mavlink-signing-key.bin");
++}

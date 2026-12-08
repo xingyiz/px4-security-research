@@ -1,0 +1,62 @@
+[.] Sanitizer coverage enabled. Counter map size: 51081, Cmp map size: 262144
+[==========] Running 5 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 5 tests from CrsfParserContractTest
+[ RUN      ] CrsfParserContractTest.TruncatedVariableLengthFramesAreRejected
+[       OK ] CrsfParserContractTest.TruncatedVariableLengthFramesAreRejected (0 ms)
+[ RUN      ] CrsfParserContractTest.MinimumVariableLengthFramesAreAccepted
+[       OK ] CrsfParserContractTest.MinimumVariableLengthFramesAreAccepted (0 ms)
+[ RUN      ] CrsfParserContractTest.VariableLengthFramesAcceptTrailingFields
+[       OK ] CrsfParserContractTest.VariableLengthFramesAcceptTrailingFields (0 ms)
+[ RUN      ] CrsfParserContractTest.ParserRecoversAfterTruncatedKnownFrame
+[       OK ] CrsfParserContractTest.ParserRecoversAfterTruncatedKnownFrame (0 ms)
+[ RUN      ] CrsfParserContractTest.TruncatedMspWriteDoesNotReuseStalePayload
+/Users/xingyiz/va-workflow/px4-security-research/PX4-Autopilot-main-test/src/drivers/rc/crsf_rc/CrsfParserContractTest.cpp:232: Failure
+Expected equality of these values:
+  g_frequency
+    Which is: 4749
+  frequency
+    Which is: 5800
+Stack trace:
+  0x100df8498: testing::internal::HandleExceptionsInMethodIfSupported<>()
+  0x100df7fc4: testing::Test::Run()
+  0x100dfb8c0: testing::TestInfo::Run()
+  0x100dfeab8: testing::TestSuite::Run()
+... Google Test internal frames ...
+
+/Users/xingyiz/va-workflow/px4-security-research/PX4-Autopilot-main-test/src/drivers/rc/crsf_rc/CrsfParserContractTest.cpp:233: Failure
+Expected equality of these values:
+  g_power
+    Which is: 2
+  power
+    Which is: 5
+Stack trace:
+  0x100df8498: testing::internal::HandleExceptionsInMethodIfSupported<>()
+  0x100df7fc4: testing::Test::Run()
+  0x100dfb8c0: testing::TestInfo::Run()
+  0x100dfeab8: testing::TestSuite::Run()
+... Google Test internal frames ...
+
+/Users/xingyiz/va-workflow/px4-security-research/PX4-Autopilot-main-test/src/drivers/rc/crsf_rc/CrsfParserContractTest.cpp:234: Failure
+Expected equality of these values:
+  g_pit_mode
+    Which is: 0
+  pit_mode
+    Which is: 1
+Stack trace:
+  0x100df8498: testing::internal::HandleExceptionsInMethodIfSupported<>()
+  0x100df7fc4: testing::Test::Run()
+  0x100dfb8c0: testing::TestInfo::Run()
+  0x100dfeab8: testing::TestSuite::Run()
+... Google Test internal frames ...
+
+[  FAILED  ] CrsfParserContractTest.TruncatedMspWriteDoesNotReuseStalePayload (0 ms)
+[----------] 5 tests from CrsfParserContractTest (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 5 tests from 1 test suite ran. (1 ms total)
+[  PASSED  ] 4 tests.
+[  FAILED  ] 1 test, listed below:
+[  FAILED  ] CrsfParserContractTest.TruncatedMspWriteDoesNotReuseStalePayload
+
+ 1 FAILED TEST

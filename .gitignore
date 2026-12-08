@@ -1,0 +1,19 @@
+# PX4 clones and generated worktrees
+/PX4-Autopilot*/
+
+# Local toolchains and caches
+/.venv/
+/.bin/
+/.DS_Store
+
+# Unrelated workspace metadata
+/.github/modernize/
+
+# Superseded undated captures
+/baseline-commits.txt
+/baseline-manifest.txt
+
+# Generated standalone binaries and debugger bundles
+/reproducers/mavlink-signing-restart
+/reproducers/mavlink-signing-restart-main
+/reproducers/*.dSYM/
